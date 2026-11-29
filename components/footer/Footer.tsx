@@ -12,7 +12,7 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footer__container}>
         <Link href="/">
-          <Image src='/img/icon-dark.svg' alt='YeferTech Icon' width={59} height={50} />
+          <Image src='https://avatars.githubusercontent.com/u/58911425?v=4' unoptimized alt='YeferTech Icon' width={48} height={48} />
         </Link>
         <div className={styles.footer__text}>
           <p>

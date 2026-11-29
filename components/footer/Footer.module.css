@@ -13,7 +13,8 @@
 }
 
 .footer__container img {
-  filter: var(--image-filter);
+  object-fit: contain;
+  border-radius: 50%;
   transition: var(--transition);
 }
 
