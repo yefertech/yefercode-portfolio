@@ -123,9 +123,59 @@
 .project__right {
   flex-direction: row-reverse;
 }
-.brandFrame { display:grid; place-items:center; width:100%; min-height:180px; padding:24px; border-radius:20px; background:#fff; flex-shrink:0; }
-.brandFrame img { width:auto; height:auto; max-width:100%; max-height:160px; object-fit:contain; }
-.wordmark { color:#10243A; font-weight:700; font-size:22px; text-align:center; }
-.featured { border:2px solid var(--c-blue-100); border-radius:20px; padding:24px; }
-@media(min-width:768px) { .brandFrame { width:36%; } }
-@supports not (animation-timeline: view()) { .project { animation:none; } }
+.brandFrame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 180px;
+  padding: 24px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--c-blue-100) 9%, transparent), transparent 75%), var(--bg-primary);
+  border: 1px solid color-mix(in srgb, var(--text-color-two) 12%, transparent);
+  transition: background .3s ease, border-color .3s ease;
+}
+
+:global(.dark-theme) .brandFrame {
+  background: radial-gradient(ellipse at 50% 40%, #243c56 0%, #14283d 48%, #10243a 100%);
+  border-color: #29465f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(body:not(.light-theme)) .brandFrame {
+    background: radial-gradient(ellipse at 50% 40%, #243c56 0%, #14283d 48%, #10243a 100%);
+    border-color: #29465f;
+  }
+}
+
+.brandFrame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .12));
+}
+
+/* Preserve the original colors and a compact contrast surface only for
+   dark wordmarks, rather than a full-width white panel. */
+.brandFrame img[src$="/iris.png"] {
+  background: #f0f4f8;
+  padding: 12px;
+  max-width: 85%;
+}
+.wordmark { color: var(--text-color-one); font-weight: 700; font-size: 22px; text-align: center; }
+.featured {
+  border: 1px solid color-mix(in srgb, var(--c-blue-100) 55%, transparent);
+  border-radius: 24px;
+  padding: 24px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c-blue-100) 7%, transparent), transparent 70%);
+}
+.project__info { min-width: 0; }
+@media (max-width: 767px) {
+  .brandFrame { min-height: 160px; margin-bottom: 20px; }
+  .featured { padding: 16px; }
+}
+@media (min-width: 768px) { .brandFrame { width: 36%; } }
+@supports not (animation-timeline: view()) { .project { animation: none; } }
