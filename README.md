@@ -1,17 +1,27 @@
 # YeferTech · Portafolio
 
-Portafolio profesional basado en el diseño original Yefercode, con Next.js, TypeScript y CSS Modules. Gobernux es el proyecto principal.
+Portafolio profesional bilingüe con Next.js, TypeScript y CSS Modules. Gobernux es el proyecto principal.
 
 ## Desarrollo
 
 ```bash
 npm ci
 npm run dev
+npm run lint
+npx tsc --noEmit
 npm run build
 ```
 
 ## Netlify
 
-Importar este repositorio, rama `main`. La configuración de compilación está en `netlify.toml`. No requiere variables secretas para el portafolio.
+Rama main; configuración en netlify.toml. NEXT_PUBLIC_SITE_URL permite configurar la URL canónica cuando se conecta un dominio propio. La variable URL de Netlify se utiliza como alternativa.
 
-Los recursos de marca de los productos se conservan en `public/img/projects/brands/`. Los proyectos privados no enlazan a su código ni muestran información interna. SECOP II Automatizador se presenta mediante su nombre hasta recuperar su marca original.
+## Contenido y privacidad
+
+- Español en /, inglés en /en.
+- Actividad obtenida de la API pública de GitHub. No representa contribuciones privadas ni un calendario exhaustivo.
+- Las galerías solo muestran imágenes expresamente aprobadas en ProjectGallery.tsx. Colocar imágenes anonimizadas en public/img/projects/screenshots y registrar sus rutas y descripciones bilingües.
+- Añadir enlace de CV únicamente tras aprobar una versión pública.
+- PWA con pantalla sin conexión y caché de recursos estáticos; no promete navegación completa offline.
+- No se instaló analítica de visitantes. Puede habilitarse analítica agregada en el proveedor de hosting según disponibilidad y política de privacidad.
+- Dependabot y GitHub Actions permiten revisar actualizaciones y ejecutar comprobaciones. La actualización de Next.js debe incluir lockfile regenerado y pruebas antes de integrar.

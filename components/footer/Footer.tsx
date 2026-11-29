@@ -11,7 +11,7 @@ export const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.footer__container}>
-        <Link href="/">
+        <Link href="#inicio">
           <span className="yefertech-brand" role="img" aria-label="YeferTech"><Image className="brand-light" src="/img/yefertech-light.png" alt="" width={64} height={50} unoptimized /><Image className="brand-dark" src="/img/yefertech-dark.png" alt="" width={64} height={50} unoptimized /></span>
         </Link>
         <div className={styles.footer__text}>

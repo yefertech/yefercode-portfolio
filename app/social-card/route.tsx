@@ -1,0 +1,3 @@
+import { ImageResponse } from 'next/og';
+export const dynamic = 'force-static';
+export function GET(){return new ImageResponse(<div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',background:'#07182C',color:'#F5F8FC',padding:80}}><div style={{display:'flex',alignItems:'center',gap:24,fontSize:32,color:'#7CDDF2'}}><div style={{display:'flex',fontSize:64,fontWeight:800}}>&lt;Y&gt;</div> YeferTech</div><div style={{fontSize:76,fontWeight:700,marginTop:30}}>Code, security and real-world solutions.</div><div style={{fontSize:29,color:'#B6CEE2',marginTop:30}}>Software engineering · GovTech · Cybersecurity · Automation</div></div>,{width:1200,height:630});}

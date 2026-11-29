@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   authors: [{ name: 'Yeferson Camilo Zaque' }],
   robots: 'index, follow',
   category: 'Portfolio',
-  openGraph: { locale: 'es_CO', type: 'website', images:[{url:'/img/social-card.png',width:1200,height:630}], title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' },
-  twitter: { card: 'summary_large_image', images:['/img/social-card.png'], title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' }
+  openGraph: { locale: 'es_CO', type: 'website', images:[{url:'/social-card',width:1200,height:630}], title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' },
+  twitter: { card: 'summary_large_image', images:['/social-card'], title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' }
 };
 
 export default function RootLayout({
