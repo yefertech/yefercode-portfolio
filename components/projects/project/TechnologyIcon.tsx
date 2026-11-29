@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons';
-import { SiNextdotjs, SiReact, SiTypescript, SiNodedotjs, SiMongodb, SiStyledcomponents, SiPuppeteer, SiGooglechrome, SiCloudinary, SiVercel, SiOpenai, SiGoogle, SiGooglesheets, SiGoogledrive, SiSupabase, SiNetlify, SiJsonwebtokens, SiAstro, SiCss3, SiJavascript, SiPwa, SiPostgresql, SiPrisma, SiTailwindcss, SiFlutter, SiDart, SiVite, SiHtml5, SiSvg, SiReactrouter, SiVitest } from 'react-icons/si';
+import { SiNextdotjs, SiReact, SiTypescript, SiNodedotjs, SiMongodb, SiStyledcomponents, SiPuppeteer, SiGooglechrome, SiVercel, SiOpenai, SiGoogle, SiGooglesheets, SiGoogledrive, SiSupabase, SiNetlify, SiJsonwebtokens, SiAstro, SiCss3, SiJavascript, SiPwa, SiPostgresql, SiPrisma, SiTailwindcss, SiFlutter, SiDart, SiVite, SiHtml5, SiSvg, SiReactrouter, SiVitest } from 'react-icons/si';
 import { FiCode, FiDatabase, FiFileText, FiGrid, FiLock, FiGlobe, FiImage, FiTool } from 'react-icons/fi';
 
 const brands: Record<string, IconType> = {"Next.js": SiNextdotjs,
@@ -10,7 +10,7 @@ const brands: Record<string, IconType> = {"Next.js": SiNextdotjs,
 "Styled Components": SiStyledcomponents,
 "Puppeteer": SiPuppeteer,
 "Chromium": SiGooglechrome,
-"Cloudinary": SiCloudinary,
+"Cloudinary": FiDatabase,
 "Vercel Blob": SiVercel,
 "OpenAI SDK": SiOpenai,
 "Google Generative AI SDK": SiGoogle,
