@@ -19,9 +19,11 @@ interface ProjectProps {
   features: string[];
   technologies: string[];
   note?: string;
+  dependencies: string[];
+  devTools: string[];
 }
 
-export const Project = ({ title, subtitle, description, image, skills, url, featured, imagePosition, purpose, features, technologies, note }: ProjectProps) => {
+export const Project = ({ title, subtitle, description, image, skills, url, featured, imagePosition, purpose, features, technologies, note, dependencies, devTools }: ProjectProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -61,6 +63,7 @@ export const Project = ({ title, subtitle, description, image, skills, url, feat
             <section><h3><FiTarget aria-hidden="true"/> Propósito</h3><p>{purpose}</p></section>
             <section><h3><FiCheckCircle aria-hidden="true"/> Funciones principales</h3><ul className={styles.featureList}>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
             <section><h3><FiCode aria-hidden="true"/> Tecnologías y herramientas</h3><div className={styles.techList}>{technologies.map(tech => <span key={tech}>{tech}</span>)}</div></section>
+            <details className={styles.dependencyDetails}><summary>Dependencias y herramientas de desarrollo declaradas</summary><h4>Dependencias directas</h4><div className={styles.techList}>{dependencies.map(dep => <span key={dep}>{dep}</span>)}</div>{devTools.length > 0 && <><h4>Desarrollo y pruebas</h4><div className={styles.techList}>{devTools.map(dep => <span key={dep}>{dep}</span>)}</div></>}</details>
             {note && <p className={styles.note}><FiInfo aria-hidden="true"/><span>{note}</span></p>}
           </div>
           <footer className={styles.dialogFooter}>{url && <Link href={url} target="_blank" rel="noopener noreferrer">Ver repositorio</Link>}<button type="button" onClick={() => dialog.current?.close()}>Cerrar</button></footer>
