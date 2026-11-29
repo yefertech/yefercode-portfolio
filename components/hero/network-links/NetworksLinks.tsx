@@ -1,3 +1,4 @@
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import Link from 'next/link';
 import { FaGitHub, FaLinkedIn } from "react-icons/fa";
 import { FaAnglesRight } from "react-icons/fa6";
