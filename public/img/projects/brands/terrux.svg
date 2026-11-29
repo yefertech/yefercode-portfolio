@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">TerrUX</title><desc id="desc">Símbolo territorial de TerrUX</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#217346"/><stop offset="1" stop-color="#145C39"/></linearGradient>
+  <clipPath id="panel"><rect x="112" y="108" width="288" height="296" rx="70"/></clipPath>
+</defs>
+<rect x="20" y="20" width="472" height="472" rx="124" fill="url(#bg)"/>
+<g clip-path="url(#panel)">
+  <rect x="112" y="108" width="288" height="296" rx="70" fill="#fff"/>
+  <path d="M96 333 C176 292 235 382 313 347 C360 326 394 300 430 302 L430 438 L96 438 Z" fill="#91C9A6"/>
+  <path d="M258 86 C260 170 272 245 268 316 C266 352 255 391 238 430" fill="none" stroke="#145C39" stroke-width="24" stroke-linecap="round"/>
+  <path d="M88 260 C167 234 246 246 324 254 C366 258 401 254 430 248" fill="none" stroke="#145C39" stroke-width="24" stroke-linecap="round"/>
+  <path d="M92 340 C160 308 212 375 274 359 C330 345 373 312 430 312" fill="none" stroke="#145C39" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="267" cy="257" r="31" fill="#fff" stroke="#145C39" stroke-width="18"/>
+  <circle cx="267" cy="257" r="8" fill="#145C39"/>
+</g>
+</svg>
