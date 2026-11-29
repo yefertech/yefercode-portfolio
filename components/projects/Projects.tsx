@@ -54,79 +54,7 @@ const projects = [
       "Google Generative AI SDK",
       "React Email"
     ],
-    "note": "Las integraciones de IA y servicios externos dependen de su configuración.",
-    "dependencies": [
-      "@dicebear/core",
-      "@dicebear/styles",
-      "@google/generative-ai",
-      "@heroicons/react",
-      "@ilovepdf/ilovepdf-nodejs",
-      "@pdfsmaller/pdf-decrypt",
-      "@quicktoolsone/pdf-compress",
-      "@react-email/render",
-      "@react-pdf/renderer",
-      "@sparticuz/chromium-min",
-      "@tiptap/core",
-      "@tiptap/extension-color",
-      "@tiptap/extension-link",
-      "@tiptap/extension-placeholder",
-      "@tiptap/extension-text-style",
-      "@tiptap/extension-underline",
-      "@tiptap/pm",
-      "@tiptap/react",
-      "@tiptap/starter-kit",
-      "@types/react-window",
-      "@vercel/blob",
-      "axios",
-      "bcryptjs",
-      "canvas",
-      "cloudconvert",
-      "cloudinary",
-      "date-fns",
-      "date-fns-tz",
-      "date-holidays",
-      "exceljs",
-      "form-data",
-      "html2canvas",
-      "jspdf",
-      "jszip",
-      "mammoth",
-      "mongoose",
-      "next",
-      "nspell",
-      "openai",
-      "pdf-lib",
-      "pdf-poppler",
-      "pdfjs-dist",
-      "pdfjs-dist-legacy",
-      "puppeteer-core",
-      "react",
-      "react-data-table-component",
-      "react-dom",
-      "react-dropzone",
-      "react-image-crop",
-      "react-loading-skeleton",
-      "react-modal",
-      "react-select",
-      "react-window",
-      "recharts",
-      "sharp",
-      "sileo",
-      "sonner",
-      "styled-components",
-      "tesseract.js",
-      "three",
-      "winston",
-      "xlsx",
-      "zod"
-    ],
-    "devTools": [
-      "@sparticuz/chromium",
-      "baseline-browser-mapping",
-      "eslint",
-      "eslint-config-next",
-      "typescript"
-    ]
+    "note": "Las integraciones de IA y servicios externos dependen de su configuración."
   },
   {
     "title": "Ventanix",
@@ -166,24 +94,7 @@ const projects = [
       "Auth.js",
       "Netlify"
     ],
-    "note": "Prototipo en desarrollo. Las integraciones y su uso institucional requieren validación.",
-    "dependencies": [
-      "@tanstack/react-table",
-      "lucide-react",
-      "next",
-      "react",
-      "react-day-picker",
-      "react-dom",
-      "react-loading-skeleton",
-      "react-select",
-      "recharts",
-      "zod"
-    ],
-    "devTools": [
-      "eslint",
-      "eslint-config-next",
-      "typescript"
-    ]
+    "note": "Prototipo en desarrollo. Las integraciones y su uso institucional requieren validación."
   },
   {
     "title": "TerrUX",
@@ -227,35 +138,7 @@ const projects = [
       "Driver.js",
       "React Email"
     ],
-    "note": "El avance físico no debe inferirse de la ejecución financiera.",
-    "dependencies": [
-      "@react-email/render",
-      "@sparticuz/chromium-min",
-      "@vercel/blob",
-      "axios",
-      "bcryptjs",
-      "clsx",
-      "driver.js",
-      "jsonwebtoken",
-      "lucide-react",
-      "mongoose",
-      "next",
-      "puppeteer-core",
-      "react",
-      "react-dom",
-      "react-select",
-      "recharts",
-      "sonner",
-      "xlsx",
-      "zod",
-      "zustand"
-    ],
-    "devTools": [
-      "eslint",
-      "eslint-config-next",
-      "typescript",
-      "typescript-eslint"
-    ]
+    "note": "El avance físico no debe inferirse de la ejecución financiera."
   },
   {
     "title": "Nexus",
@@ -287,13 +170,7 @@ const projects = [
       "IndexedDB",
       "JSZip"
     ],
-    "note": "No sustituye las evaluaciones oficiales ni el expediente institucional.",
-    "dependencies": [
-      "@astrojs/check",
-      "astro",
-      "typescript"
-    ],
-    "devTools": []
+    "note": "No sustituye las evaluaciones oficiales ni el expediente institucional."
   },
   {
     "title": "IRIS",
@@ -328,32 +205,7 @@ const projects = [
       "DiceBear",
       "Tailwind CSS"
     ],
-    "note": "En desarrollo; no confundir simulaciones con incidentes reales ni asumir que todos los recorridos pedagógicos están finalizados.",
-    "dependencies": [
-      "@dicebear/core",
-      "@dicebear/styles",
-      "@node-rs/argon2",
-      "@prisma/adapter-pg",
-      "@prisma/client",
-      "lucide-react",
-      "next",
-      "next-auth",
-      "pg",
-      "react",
-      "react-dom",
-      "react-select",
-      "server-only",
-      "zod"
-    ],
-    "devTools": [
-      "@tailwindcss/turbopack",
-      "dotenv",
-      "eslint",
-      "eslint-config-next",
-      "prisma",
-      "tailwindcss",
-      "typescript"
-    ]
+    "note": "En desarrollo; no confundir simulaciones con incidentes reales ni asumir que todos los recorridos pedagógicos están finalizados."
   },
   {
     "title": "Inventux",
@@ -399,39 +251,7 @@ const projects = [
       "date-fns",
       "PWA"
     ],
-    "note": "La recuperación mediante respaldos requiere pruebas en la infraestructura real.",
-    "dependencies": [
-      "@sparticuz/chromium-min",
-      "@tanstack/react-table",
-      "bcryptjs",
-      "cloudinary",
-      "clsx",
-      "date-fns",
-      "jose",
-      "jsqr",
-      "lucide-react",
-      "mongoose",
-      "next",
-      "puppeteer-core",
-      "qrcode",
-      "react",
-      "react-datepicker",
-      "react-dom",
-      "react-easy-crop",
-      "react-email",
-      "react-hook-form",
-      "react-select",
-      "resend",
-      "scanic",
-      "zod"
-    ],
-    "devTools": [
-      "dotenv",
-      "eslint",
-      "eslint-config-next",
-      "tsx",
-      "typescript"
-    ]
+    "note": "La recuperación mediante respaldos requiere pruebas en la infraestructura real."
   },
   {
     "title": "SedeUX",
@@ -471,25 +291,7 @@ const projects = [
       "flutter_secure_storage",
       "window_manager"
     ],
-    "note": "La publicación final en el CMS es manual.",
-    "dependencies": [
-      "@napi-rs/canvas",
-      "@tesseract.js-data/spa",
-      "exceljs",
-      "mammoth",
-      "pdfjs-dist",
-      "playwright-core",
-      "tesseract.js",
-      "flutter",
-      "file_picker",
-      "crypto",
-      "flutter_secure_storage",
-      "window_manager"
-    ],
-    "devTools": [
-      "flutter_test",
-      "flutter_lints"
-    ]
+    "note": "La publicación final en el CMS es manual."
   },
   {
     "title": "Don Cívico Digital",
@@ -520,18 +322,7 @@ const projects = [
       "html-to-image",
       "jsPDF"
     ],
-    "note": "Los indicadores de sensibilización requieren datos reales ingresados por el usuario.",
-    "dependencies": [
-      "html-to-image",
-      "jspdf",
-      "react",
-      "react-dom"
-    ],
-    "devTools": [
-      "@vitejs/plugin-react",
-      "typescript",
-      "vite"
-    ]
+    "note": "Los indicadores de sensibilización requieren datos reales ingresados por el usuario."
   },
   {
     "title": "Umbral",
@@ -568,33 +359,7 @@ const projects = [
       "Vitest",
       "CSS"
     ],
-    "note": "Proyecto independiente, sin afiliación ni aval de las entidades convocantes.",
-    "dependencies": [
-      "@radix-ui/react-progress",
-      "@radix-ui/react-tooltip",
-      "lucide-react",
-      "motion",
-      "react",
-      "react-dom",
-      "react-router-dom",
-      "zod",
-      "zustand"
-    ],
-    "devTools": [
-      "@eslint/js",
-      "@playwright/test",
-      "@vitejs/plugin-react",
-      "eslint",
-      "eslint-plugin-react-hooks",
-      "eslint-plugin-react-refresh",
-      "globals",
-      "typescript",
-      "typescript-eslint",
-      "vite",
-      "vite-plugin-pwa",
-      "vitest",
-      "workbox-window"
-    ]
+    "note": "Proyecto independiente, sin afiliación ni aval de las entidades convocantes."
   }
 ];
 
