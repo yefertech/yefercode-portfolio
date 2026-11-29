@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "YeferTech Portfolio",
+  "short_name": "YeferTech",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07182C",
+  "theme_color": "#07182C",
+  "icons": [
+    {
+      "src": "/img/yefertech-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

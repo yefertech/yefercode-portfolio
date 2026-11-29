@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main style={{minHeight:'85vh',display:'grid',placeItems:'center',padding:24,color:'var(--text-color-one)',textAlign:'center'}}><div><p style={{fontSize:64,fontWeight:800,color:'var(--c-blue-100)'}}>404</p><h1>Página no encontrada / Page not found</h1><p style={{margin:'16px 0'}}>YeferTech</p><Link href="/" style={{color:'var(--c-subtitle-section)',marginRight:20}}>Inicio</Link><Link href="/en" style={{color:'var(--c-subtitle-section)'}}>Home (English)</Link></div></main>;}
