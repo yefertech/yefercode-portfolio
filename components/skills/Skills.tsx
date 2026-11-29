@@ -1,3 +1,5 @@
+'use client';
+import { useLanguage } from '@/components/language/LanguageProvider';
 import { SkillSection, Title } from '@/components';
 import { LuLayoutPanelTop } from "react-icons/lu";
 import { LiaSitemapSolid } from "react-icons/lia";
@@ -80,20 +82,21 @@ const backendSkills: SkillsList = {
 }
 
 export const Skills = () => {
+  const { t } = useLanguage();
   return (
     <section className={styles.skills}>
       <div className={styles.skills__container}>
-        <Title smallTitle="Herramientas" title="Habilidades" />
+        <Title smallTitle={t("Herramientas","Tools")} title={t("Habilidades","Skills")} />
         <SkillSection 
-          title='Diseñador UI/UX'
+          title={t('Diseñador UI/UX','UI/UX Designer')}
           skills={designerSkills}
         />
         <SkillSection 
-          title='Desarrollador Frontend '
+          title={t('Desarrollador Frontend','Frontend Developer')}
           skills={frontendSkills}
         />
         <SkillSection 
-          title='Desarrollador Backend'
+          title={t('Desarrollador Backend','Backend Developer')}
           skills={backendSkills}
         />
       </div>

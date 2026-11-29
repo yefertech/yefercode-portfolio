@@ -1,4 +1,5 @@
 'use client';
+import { useLanguage } from '@/components/language/LanguageProvider';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useId, useRef } from 'react';
@@ -22,7 +23,9 @@ interface ProjectProps {
   note?: string;
 }
 
-export const Project = ({ title, subtitle, description, image, skills, url, featured, imagePosition, purpose, features, technologies, note }: ProjectProps) => {
+export const Project = ({ title, subtitle, description, image, skills, url, imagePosition, purpose, features, technologies, note }: ProjectProps) => {
+  const { t, language } = useLanguage();
+  const groupLabels: Record<string,string> = {'Lenguajes y arquitectura':'Languages and architecture','Datos y almacenamiento':'Data and storage','Documentos y multimedia':'Documents and multimedia','Seguridad e identidad':'Security and identity','Automatización y servicios':'Automation and services','Interfaz y experiencia':'Interface and user experience','Otras herramientas':'Other tools'};
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -38,17 +41,17 @@ export const Project = ({ title, subtitle, description, image, skills, url, feat
     trigger.current?.focus({ preventScroll: true });
   };
   return (
-    <article className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''} ${featured ? styles.featured : ''}`}>
+    <article className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`}>
       <div className={styles.brandFrame}>
-        <Image src={image} alt={`Marca de ${title}`} width={180} height={180} unoptimized />
+        <Image src={image} alt={t('Marca de','Logo of') + ' ' + title} width={180} height={180} unoptimized />
       </div>
       <div className={styles.project__info}>
         <h3>{title} <span>{subtitle}</span></h3>
         <p>{description}</p>
-        <div className={styles.project__info__skills}>{skills.map(skill => <span key={skill}><TechnologyIcon name={skill}/>{skill}</span>)}</div>
+        <div className={styles.project__info__skills}>{skills.map(skill => <span key={skill}><TechnologyIcon name={skill}/>{skill === 'IA' ? t('IA','AI') : skill}</span>)}</div>
         <div className={styles.project__info__button}>
-          <button type="button" ref={trigger} onClick={open} aria-haspopup="dialog">Conocer proyecto <FaAnglesRight aria-hidden="true"/></button>
-          {url && <Link href={url} target="_blank" rel="noopener noreferrer">Ver repositorio <FaAnglesRight aria-hidden="true"/></Link>}
+          <button type="button" ref={trigger} onClick={open} aria-haspopup="dialog">{t('Conocer proyecto','Explore project')} <FaAnglesRight aria-hidden="true"/></button>
+          {url && <Link href={url} target="_blank" rel="noopener noreferrer">{t('Ver repositorio','View repository')} <FaAnglesRight aria-hidden="true"/></Link>}
         </div>
       </div>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
@@ -56,16 +59,16 @@ export const Project = ({ title, subtitle, description, image, skills, url, feat
           <header className={styles.dialogHeader}>
             <Image src={image} alt="" width={60} height={60} unoptimized />
             <div><span className={styles.dialogEyebrow}>{subtitle}</span><h2 id={titleId}>{title}</h2></div>
-            <button type="button" className={styles.close} aria-label="Cerrar ficha del proyecto" onClick={() => dialog.current?.close()}><FiX aria-hidden="true"/></button>
+            <button type="button" className={styles.close} aria-label={t("Cerrar ficha del proyecto","Close project details")} onClick={() => dialog.current?.close()}><FiX aria-hidden="true"/></button>
           </header>
           <div className={styles.dialogBody}>
-            <section><h3><FiTarget aria-hidden="true"/> Propósito</h3><p>{purpose}</p></section>
-            <section><h3><FiCheckCircle aria-hidden="true"/> Funciones principales</h3><ul className={styles.featureList}>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
-            <section><h3><FiCode aria-hidden="true"/> Tecnologías y herramientas</h3><div className={styles.techGroups}>{groupTechnologies(technologies).map(group => <div key={group.label} className={styles.techGroup}><h4>{group.label}</h4><div className={styles.techList}>{group.names.map(tech => <span key={tech} className={styles.techItem}><TechnologyIcon name={tech}/><span>{tech}</span></span>)}</div></div>)}</div></section>
+            <section><h3><FiTarget aria-hidden="true"/> {t('Propósito','Purpose')}</h3><p>{purpose}</p></section>
+            <section><h3><FiCheckCircle aria-hidden="true"/> {t('Funciones principales','Key features')}</h3><ul className={styles.featureList}>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
+            <section><h3><FiCode aria-hidden="true"/> {t('Tecnologías y herramientas','Technologies and tools')}</h3><div className={styles.techGroups}>{groupTechnologies(technologies).map(group => <div key={group.label} className={styles.techGroup}><h4>{language === 'en' ? groupLabels[group.label] ?? group.label : group.label}</h4><div className={styles.techList}>{group.names.map(tech => <span key={tech} className={styles.techItem}><TechnologyIcon name={tech}/><span>{tech}</span></span>)}</div></div>)}</div></section>
 
             {note && <p className={styles.note}><FiInfo aria-hidden="true"/><span>{note}</span></p>}
           </div>
-          <footer className={styles.dialogFooter}>{url && <Link href={url} target="_blank" rel="noopener noreferrer">Ver repositorio</Link>}<button type="button" onClick={() => dialog.current?.close()}>Cerrar</button></footer>
+          <footer className={styles.dialogFooter}>{url && <Link href={url} target="_blank" rel="noopener noreferrer">{t('Ver repositorio','View repository')}</Link>}<button type="button" onClick={() => dialog.current?.close()}>{t('Cerrar','Close')}</button></footer>
         </div>
       </dialog>
     </article>

@@ -1,4 +1,6 @@
-'use server';
+'use client';
+import { useLanguage } from '@/components/language/LanguageProvider';
+
 
 import styles from './SkillSection.module.css';
 
@@ -16,6 +18,8 @@ interface SkillSectionProps {
 }
 
 export const SkillSection = ({ title, skills }: SkillSectionProps) => {
+  const { language } = useLanguage();
+  const english: Record<string,string> = {'Diseño de flujo':'Flow design','Accesibilidad':'Accessibility','Prototipado':'Prototyping','Diseño responsivo':'Responsive design'};
   return (
     <div className={styles['skill-section']}>
       <h3>{title}</h3>
@@ -25,7 +29,7 @@ export const SkillSection = ({ title, skills }: SkillSectionProps) => {
           return (
             <div key={index} className={styles['skill-item']}>
               <Icon />
-              <p>{text}</p>
+              <p>{language === 'en' ? english[text] ?? text : text}</p>
             </div>
           )
         })}
@@ -36,7 +40,7 @@ export const SkillSection = ({ title, skills }: SkillSectionProps) => {
           return (
             <div key={index} className={styles['skill-item']}>
               <Icon />
-              <p>{text}</p>
+              <p>{language === 'en' ? english[text] ?? text : text}</p>
             </div>
           )
         })}

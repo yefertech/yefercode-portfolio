@@ -28,3 +28,8 @@
   color: var(--text-color-one);
   transition: var(--transition);
 }
+.controls { display:flex; align-items:center; gap:16px; }
+.languageSwitch { display:inline-flex; align-items:center; padding:3px; gap:2px; border:1px solid color-mix(in srgb, var(--text-color-one) 20%, transparent); border-radius:20px; background:var(--bg-secondary); }
+.languageSwitch button { font:inherit; font-size:12px; font-weight:600; min-width:42px; min-height:36px; padding:6px 10px; border:0; border-radius:16px; background:transparent; color:var(--text-color-one); cursor:pointer; }
+.languageSwitch button[aria-pressed="true"] { background:var(--c-blue-200); color:#fff; }
+@media(max-width:400px) { .controls { gap:8px; } .switch-mode { gap:4px; } .switch-mode__icon { font-size:24px; } }
