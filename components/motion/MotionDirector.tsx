@@ -19,7 +19,7 @@ export function MotionDirector(){
    const total=document.documentElement.scrollHeight-height;
    progress.current?.style.setProperty('--page-progress',String(total>0?clamp(window.scrollY/total):0));
    if(media.matches)return;
-   for(const node of visible){
+   for(const node of Array.from(visible)){
     const rect=node.getBoundingClientRect();
     const p=clamp((height*.94-rect.top)/(Math.min(rect.height,height*.55)+height*.12));
     node.style.setProperty('--story-progress',p.toFixed(4));
