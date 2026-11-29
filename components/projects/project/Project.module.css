@@ -126,7 +126,7 @@
 
 .brandFrame { display:grid; place-items:center; width:100%; padding:8px; flex-shrink:0; background:none; border:0; }
 .brandFrame img { width:clamp(100px, 16vw, 150px); height:auto; max-height:150px; object-fit:contain; filter:none; }
-.featured { border:1px solid color-mix(in srgb, var(--c-blue-100) 35%, transparent); border-radius:24px; padding:24px; background:none; }
+
 .project__info { min-width:0; flex:1; }
 .project__info h3 { flex-wrap:wrap; }
 .project__info h3 span { font-size:11px; }
@@ -135,7 +135,7 @@
 .project__info__button button { color:white; }
 .project__info__button button:hover, .dialogFooter button:hover { background:#0751b3; color:white; }
 @media(min-width:768px) { .brandFrame { width:30%; } .project__info__button { justify-content:flex-start; } }
-@media(max-width:767px) { .brandFrame { margin-bottom:16px; } .featured { padding:16px; } }
+@media(max-width:767px) { .brandFrame { margin-bottom:16px; } }
 @supports not (animation-timeline: view()) { .project { animation:none; } }
 .dialog { position:fixed; inset:0; margin:auto; width:min(720px, calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid color-mix(in srgb, var(--text-color-two) 20%, transparent); border-radius:22px; background:var(--bg-primary); color:var(--text-color-one); text-align:left; overflow:auto; overscroll-behavior:contain; box-shadow:0 24px 80px #0004; }
 .dialog::backdrop { background:rgba(3,12,24,.68); backdrop-filter:blur(4px); }
