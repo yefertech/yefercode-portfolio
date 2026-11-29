@@ -114,3 +114,10 @@ img {
 
 :focus-visible { outline: 3px solid #1680E8; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.yefertech-brand { display:inline-flex; align-items:center; width:64px; height:50px; }
+.yefertech-brand img { width:64px; height:50px; object-fit:contain; border-radius:0 !important; filter:none !important; }
+.yefertech-brand .brand-dark { display:none; }
+@media(prefers-color-scheme:dark) { body:not(.light-theme) .yefertech-brand .brand-light { display:none; } body:not(.light-theme) .yefertech-brand .brand-dark { display:block; } }
+body.dark-theme .yefertech-brand .brand-light { display:none; }
+body.dark-theme .yefertech-brand .brand-dark { display:block; }

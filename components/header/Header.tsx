@@ -12,7 +12,7 @@ export const Header = () => {
     <header className={styles.header}>
       <div>
         <Link href="/">
-          <Image src='https://avatars.githubusercontent.com/u/58911425?v=4' unoptimized alt='YeferTech' width={48} height={48} />
+          <span className="yefertech-brand" role="img" aria-label="YeferTech"><Image className="brand-light" src="/img/yefertech-light.png" alt="" width={64} height={50} unoptimized /><Image className="brand-dark" src="/img/yefertech-dark.png" alt="" width={64} height={50} unoptimized /></span>
         </Link>
         <div className={styles.controls}>
           <div className={styles.languageSwitch} role="group" aria-label={t('Idioma','Language')}>
