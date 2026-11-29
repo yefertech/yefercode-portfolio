@@ -1,6 +1,5 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import Link from 'next/link';
-import { FaGitHub, FaLinkedIn } from "react-icons/fa";
 import { FaAnglesRight } from "react-icons/fa6";
 import styles from './NetworksLinks.module.css';
 
@@ -14,12 +13,12 @@ export const NetworksLinks = () => {
     <div className={styles['networks-links']}>
       <Link href={networks.github} className={styles['networks-links__item']}>
         <FaGithub />
-        <span>Github</span>
+        <span>GitHub</span>
         <FaAnglesRight />
       </Link>
       <Link href={networks.linkedin} className={styles['networks-links__item']}>
         <FaLinkedin />
-        <span>Linkedin</span>
+        <span>LinkedIn</span>
         <FaAnglesRight />
       </Link>
     </div>
