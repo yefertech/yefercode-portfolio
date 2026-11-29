@@ -1,5 +1,6 @@
 'use client';
 import { useLanguage } from '@/components/language/LanguageProvider';
+import { HeroCircuit } from '@/components/motion/StoryGraphics';
 import Image from 'next/image';
 import styles from './Hero.module.css';
 import { NetworksLinks } from '@/components';
@@ -29,6 +30,7 @@ export const Hero = () => {
             </div>
           </div>
           <div className={styles['hero__container--image']}>
+            <HeroCircuit />
             <Image
               src="/img/developer.svg"
               alt={t("Ilustración de desarrollo de software","Software development illustration")}

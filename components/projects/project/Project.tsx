@@ -1,5 +1,6 @@
 'use client';
 import { useLanguage } from '@/components/language/LanguageProvider';
+import { ProjectOrbit } from '@/components/motion/StoryGraphics';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useId, useRef } from 'react';
@@ -42,8 +43,9 @@ export const Project = ({ title, subtitle, description, image, skills, url, imag
     trigger.current?.focus({ preventScroll: true });
   };
   return (
-    <article className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`}>
+    <article data-story="project" className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`}>
       <div className={styles.brandFrame}>
+        <ProjectOrbit />
         <Image src={image} alt={t('Marca de','Logo of') + ' ' + title} width={180} height={180} unoptimized />
       </div>
       <div className={styles.project__info}>

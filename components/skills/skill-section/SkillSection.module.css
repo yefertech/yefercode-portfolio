@@ -1,28 +1,7 @@
 .skill-section {
   margin-bottom: 40px;
-
-  /* Animación de entrada experimental */
-  view-timeline-name: --skill;
-  view-timeline-axis: block;
-  animation-timeline: --skill;
-  animation-name: fadeInUp;
-  animation-range: entry 10% cover 20%;
-  animation-fill-mode: both;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    -webkit-transform: translate3d(0, 100%, 0);
-    transform: translate3d(0, 100%, 0);
-  }
-
-  to {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
 
 .skill-section h3 {
   font-size: 25px;
@@ -62,3 +41,4 @@
   transform: scale(1.04) translateY(-2px);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
 }
+.skill-section[data-motion-ready] .skill-item{opacity:var(--story-alpha,1);translate:0 var(--story-shift,0px)}.skill-section[data-motion-ready] .skill-item:nth-child(3n+2){translate:0 calc(var(--story-shift,0px)*1.25)}.skill-section[data-motion-ready] .skill-item:nth-child(3n){translate:0 calc(var(--story-shift,0px)*1.5)}@media(prefers-reduced-motion:reduce){.skill-section .skill-item{translate:none!important;opacity:1!important}}

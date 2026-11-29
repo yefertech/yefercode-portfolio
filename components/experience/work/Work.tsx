@@ -10,7 +10,7 @@ interface WorkProps {
 
 export const Work = ({ date, description, skills, title, lastChild = false }: WorkProps) => {
   return (
-    <div className={styles.work}>
+    <div data-story="experience" className={styles.work}>
       <div className={styles.work__line}></div>
       <article 
         className={styles.work__info}

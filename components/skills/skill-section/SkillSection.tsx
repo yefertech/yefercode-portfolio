@@ -21,7 +21,7 @@ export const SkillSection = ({ title, skills }: SkillSectionProps) => {
   const { language } = useLanguage();
   const english: Record<string,string> = {'Diseño de flujo':'Flow design','Accesibilidad':'Accessibility','Prototipado':'Prototyping','Diseño responsivo':'Responsive design'};
   return (
-    <div className={styles['skill-section']}>
+    <div data-story="skills" className={styles['skill-section']}>
       <h3>{title}</h3>
       <div className={`${styles['skills-list']} ${styles['skills-list--habilites']}`}>
         {skills?.habilities?.map((skill, index) => {

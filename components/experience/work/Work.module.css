@@ -2,29 +2,8 @@
   display: grid;
   grid-template-columns: 10px 1fr;
   gap: 10px;
-
-  /* Animación de entrada experimental */
-  view-timeline-name: --skill;
-  view-timeline-axis: block;
-  animation-timeline: --skill;
-  animation-name: fadeInUp;
-  animation-range: entry 10% cover 20%;
-  animation-fill-mode: both;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    -webkit-transform: translate3d(0, 100%, 0);
-    transform: translate3d(0, 100%, 0);
-  }
-
-  to {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
 
 .work__line {
   width: 2px;
@@ -96,3 +75,4 @@
   color: var(--c-light-primary);
   transition: var(--transition);
 }
+.work__line{background:color-mix(in srgb,var(--c-line) 20%,transparent)}.work__line::after{content:'';position:absolute;inset:0;background:var(--c-line);border-radius:5px;transform:scaleY(var(--story-progress,1));transform-origin:top}.work__line::before{z-index:1}.work__info{translate:0 var(--story-shift,0px);opacity:var(--story-alpha,1)}@media(prefers-reduced-motion:reduce){.work__info{translate:none;opacity:1}.work__line::after{transform:none}}

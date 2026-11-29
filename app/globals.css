@@ -124,3 +124,6 @@ body.dark-theme .yefertech-brand .brand-dark { display:block; }
 
 html { scroll-behavior:smooth; scroll-padding-top:90px; }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+/* Scroll choreography: decoration only, never gate access to content. */
+[data-story='heading']{position:relative}[data-story='heading']::after{content:'';display:block;width:66px;height:2px;background:linear-gradient(90deg,var(--c-blue-100),var(--c-yellow-200));margin:10px auto 0;border-radius:4px;transform:scaleX(var(--story-progress,1));transform-origin:center}[data-story]:not([data-motion-ready]){--story-progress:1!important;--story-draw:0!important;--story-alpha:1!important;--story-shift:0px!important}@media(prefers-reduced-motion:reduce){[data-story]{--story-progress:1!important;--story-draw:0!important;--story-alpha:1!important;--story-shift:0px!important}}

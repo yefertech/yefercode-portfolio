@@ -7,7 +7,7 @@ interface ITitleProps {
 
 export const Title = ({ smallTitle, title }: ITitleProps) => {
   return (
-    <h2 className={styles.title}>
+    <h2 data-story="heading" className={styles.title}>
       <span>{ smallTitle }</span>
       { title }
     </h2>

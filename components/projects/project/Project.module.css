@@ -1,28 +1,7 @@
 .project {
   text-align: center;
-
-  /* Animación de entrada experimental */
-  view-timeline-name: --skill;
-  view-timeline-axis: block;
-  animation-timeline: --skill;
-  animation-name: fadeInUp;
-  animation-range: entry 20% cover 30%;
-  animation-fill-mode: both;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    -webkit-transform: translate3d(0, 100%, 0);
-    transform: translate3d(0, 100%, 0);
-  }
-
-  to {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
 
 @media (min-width: 768px) {
   .project {
@@ -183,3 +162,5 @@
 @media(max-width:480px) { .dialogContent { max-height:calc(100dvh - 18px); } .dialogBody { padding-right:12px; } .techItem { padding:6px 8px; } }
 
 .gallery {margin:0;display:grid;gap:10px}.gallery img{border-radius:12px;object-fit:contain;max-height:none}.gallery figcaption{font-size:12px;color:var(--text-color-two)}.galleryControls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.galleryControls button{background:var(--bg-secondary);border:1px solid color-mix(in srgb,var(--text-color-one) 15%,transparent);color:var(--text-color-one);padding:8px;border-radius:8px;cursor:pointer}.galleryControls a{color:var(--c-subtitle-section)}
+
+.brandFrame{position:relative;min-height:220px}.brandFrame>img{position:relative;z-index:1;transform:scale(calc(.94 + var(--story-progress,1)*.06));transition:none}.project__info{translate:0 var(--story-shift,0px);opacity:var(--story-alpha,1)}.project:focus-within .project__info{translate:none;opacity:1}@media(max-width:767px){.brandFrame{min-height:170px}.brandFrame>img{max-height:115px;width:auto;max-width:115px}}@media(prefers-reduced-motion:reduce){.brandFrame>img{transform:none}.project__info{translate:none;opacity:1}}
