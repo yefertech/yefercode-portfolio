@@ -3,14 +3,14 @@
   --c-light-primary: #FFFFFF;
   --c-light-secondary: #F0F0F0;
   --c-gray: #DCDAD5;
-  --c-blue-100: #4977FF;
-  --c-blue-200: #3555B5;
-  --c-blue-300: #19264B;
-  --c-blue-400: #121B36;
+  --c-blue-100: #1680E8;
+  --c-blue-200: #0964DC;
+  --c-blue-300: #10243A;
+  --c-blue-400: #07182C;
   --c-dark: #231F20;
-  --c-purple: #9747FF;
-  --c-yellow-100: #FFDE7B;
-  --c-yellow-200: #FFC107;
+  --c-purple: #0964DC;
+  --c-yellow-100: #7CDDF2;
+  --c-yellow-200: #00B5E1;
 
   /* Theme Elements */
   --bg-primary: var(--c-light-primary);
@@ -111,3 +111,6 @@ img {
   --c-subtitle-section: var(--c-yellow-200);
   --c-line: var(--c-yellow-200);
 }
+
+:focus-visible { outline: 3px solid #1680E8; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

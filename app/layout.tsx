@@ -8,47 +8,14 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'Yefercode | Portafolio',
-  description: 'Conoce mis habilidades, experiencia y proyectos realizados en el mundo del desarrollo web.',
-  authors: {
-    name: "Yeferson Camilo Zaque",
-  },
+  title: 'YeferTech | Portafolio',
+  description: 'Ingeniería de software, ciberseguridad, GovTech y automatización. Conoce el ecosistema de proyectos YeferTech.',
+  authors: [{ name: 'Yeferson Camilo Zaque' }],
   robots: 'index, follow',
   category: 'Portfolio',
-  keywords: ['Portfolio', 'Portafolio', 'Yefercode', 'Yeferson Camilo Zaque', 'Yeferson Zaque', 'Yeferson Camilo', 'Yeferson', 'Zaque', 'Yefercode Portfolio', 'Yefercode Portafolio', 'Yefercode Yeferson Camilo Zaque', 'Yefercode Yeferson Zaque', 'Yefercode Yeferson Camilo', 'Yefercode Yeferson', 'Yefercode Zaque'],
-  openGraph: {
-    locale: 'es_CO',
-    type: 'website',
-    url: 'https://yefercode.dev/',
-    title: 'Yefercode | Portafolio',
-    description: 'Conoce mis habilidades, experiencia y proyectos realizados en el mundo del desarrollo web.',
-    images: [
-      {
-        url: 'https://yefercode.dev/img/og-image.png',
-        width: 995,
-        height: 900,
-        alt: 'Yefercode | Portafolio',
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    title: 'Yefercode | Portafolio',
-    card: 'summary_large_image',
-    creator: '@camilozaque',
-    site: '@yefercode',
-    description: 'Conoce mis habilidades, experiencia y proyectos realizados en el mundo del desarrollo web.',
-    images: [
-      {
-        url: 'https://yefercode.up.railway.app/img/og-image.png',
-        width: 995,
-        height: 900,
-        alt: 'Yefercode | Portafolio',
-        type: 'image/png',
-      },
-    ]
-  }
-}
+  openGraph: { locale: 'es_CO', type: 'website', title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' },
+  twitter: { card: 'summary', title: 'YeferTech | Portafolio', description: 'Código, seguridad y soluciones reales.' }
+};
 
 export default function RootLayout({
   children,

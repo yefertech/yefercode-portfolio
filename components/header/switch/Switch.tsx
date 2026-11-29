@@ -1,51 +1,19 @@
 'use client';
-
 import { useEffect, useState } from 'react';
 import styles from './Switch.module.css';
-
 export const Switch = () => {
-  const [isDarkMode, setIsDarkMode] = useState<Boolean | undefined>();
-  
+  const [isDarkMode, setIsDarkMode] = useState<boolean | undefined>();
   useEffect(() => {
-    const isDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setIsDarkMode(isDarkTheme);
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const preference = () => { try { return localStorage.getItem('yefertech-theme'); } catch { return null; } };
+    const sync = () => { const saved = preference(); setIsDarkMode(saved === 'dark' || (saved !== 'light' && media.matches)); };
+    sync(); media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
   }, []);
-
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => {
-      setIsDarkMode(mediaQuery.matches);
-    }
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  useEffect(() => {
-    const setTheme = () => {
-      const bodyElement = document.querySelector('body');
-      
-      if (isDarkMode) {
-        bodyElement?.classList.add('dark-theme');
-        bodyElement?.classList.remove('light-theme');
-      } else {
-        bodyElement?.classList.add('light-theme');
-        bodyElement?.classList.remove('dark-theme');
-      }
-    };
-
-    if (isDarkMode !== undefined) {
-      setTheme();
-    }
+    if (isDarkMode === undefined) return;
+    document.body.classList.toggle('dark-theme', isDarkMode);
+    document.body.classList.toggle('light-theme', !isDarkMode);
   }, [isDarkMode]);
-
-  return (
-    <label className={styles.switch}>
-      <input 
-        type="checkbox" 
-        checked={isDarkMode ? true : false}
-        onChange={() => setIsDarkMode(!isDarkMode)}
-      />
-      <span className={styles.slider}></span>
-    </label>
-  )
-}
+  return <label className={styles.switch}><input type="checkbox" aria-label="Activar tema oscuro" checked={!!isDarkMode} onChange={e => { const dark = e.target.checked; setIsDarkMode(dark); try { localStorage.setItem('yefertech-theme', dark ? 'dark' : 'light'); } catch {} }} /><span className={styles.slider}/></label>;
+};

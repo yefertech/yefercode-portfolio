@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGitHub, FaLinkedIn } from "react-icons/fa";
 import { FaAnglesRight } from "react-icons/fa6";
-import { HiDocumentArrowDown } from "react-icons/hi2";
 import styles from './NetworksLinks.module.css';
 
 const networks = {
-  github: 'https://github.com/yefercode25',
+  github: 'https://github.com/yefertech',
   linkedin: 'https://www.linkedin.com/in/yeferson-zaque',
-  cv: 'https://drive.google.com/',
 }
 
 export const NetworksLinks = () => {
@@ -21,11 +19,6 @@ export const NetworksLinks = () => {
       <Link href={networks.linkedin} className={styles['networks-links__item']}>
         <FaLinkedin />
         <span>Linkedin</span>
-        <FaAnglesRight />
-      </Link>
-      <Link href={networks.cv} className={styles['networks-links__item']}>
-        <HiDocumentArrowDown />
-        <span>Hoja de vida</span>
         <FaAnglesRight />
       </Link>
     </div>

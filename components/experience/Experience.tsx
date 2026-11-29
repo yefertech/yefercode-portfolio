@@ -1,13 +1,17 @@
-import Link from 'next/link';
 import { Title, Work } from '@/components';
 import styles from './Experience.module.css';
-import { FaAnglesRight } from 'react-icons/fa6';
 
 export const Experience = () => {
   return (
     <section className={styles.experience}>
       <div className={styles.experience__container}>
         <Title title='Experiencia' smallTitle='Actividades' />
+        <Work
+          date='Enfoque profesional actual'
+          title='Ingeniería de software y Gobierno Digital'
+          description='Diseño de soluciones para gestión institucional, correspondencia, planeación territorial, inventarios, seguridad de la información y automatización documental.'
+          skills={['GovTech', 'Ciberseguridad', 'Automatización', 'Full-stack']}
+        />
         <Work 
           date='Febrero - Octubre 2023'
           description={`
@@ -32,12 +36,7 @@ export const Experience = () => {
           skills={['Mantenimiento de equipos', 'Soporte en seguridad de datos', 'Reparación de dispositivos']}
           lastChild
         />
-        <div className={styles.experience__container__button}>
-          <Link href={''}>
-            Ver hoja de vida completa
-            <FaAnglesRight />
-          </Link>
-        </div>
+        
       </div>
     </section>
   )

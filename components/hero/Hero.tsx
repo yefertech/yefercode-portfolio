@@ -13,7 +13,7 @@ export const Hero = () => {
               <h1>¡Hola! soy Camilo Zaque</h1>
             </div>
             <div className={styles['hero__container--info--title']}>
-              <h4>Transformo ideas en código</h4>
+              <h4>Código, seguridad y soluciones reales</h4>
               <h2>
                 Soy <span>Ingeniero de Sistemas</span> y <span> Desarrollador de Software
                 </span>, apasionado por crear soluciones innovadoras.
@@ -21,10 +21,7 @@ export const Hero = () => {
             </div>
             <div className={styles['hero__container--info--description']}>
               <p>
-                Cuento con experiencia en el diseño de interfaces hasta la creación de
-                arquitecturas de software robustas. Con habilidades en el manejo de
-                bases de datos y la optimización de recursos, asegurando que cada
-                proyecto alcance su máximo potencial.
+                Desarrollo aplicaciones y herramientas orientadas a la gestión pública, la seguridad de la información y la automatización de procesos, con especial atención a la experiencia de usuario y la trazabilidad.
               </p>
               <NetworksLinks />
             </div>

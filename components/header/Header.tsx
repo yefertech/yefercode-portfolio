@@ -9,7 +9,7 @@ export const Header = () => {
     <header className={styles.header}>
       <div>
         <Link href="/">
-          <Image src='/img/icon-dark.svg' alt='Yefercode' width={59} height={50} />
+          <Image src='/img/icon-dark.svg' alt='YeferTech' width={59} height={50} />
         </Link>
         <div>
           <div className={styles['switch-mode']}>

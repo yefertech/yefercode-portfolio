@@ -123,3 +123,9 @@
 .project__right {
   flex-direction: row-reverse;
 }
+.brandFrame { display:grid; place-items:center; width:100%; min-height:180px; padding:24px; border-radius:20px; background:#fff; flex-shrink:0; }
+.brandFrame img { width:auto; height:auto; max-width:100%; max-height:160px; object-fit:contain; }
+.wordmark { color:#10243A; font-weight:700; font-size:22px; text-align:center; }
+.featured { border:2px solid var(--c-blue-100); border-radius:20px; padding:24px; }
+@media(min-width:768px) { .brandFrame { width:36%; } }
+@supports not (animation-timeline: view()) { .project { animation:none; } }

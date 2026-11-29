@@ -10,20 +10,18 @@ interface ProjectProps {
   image: string;
   skills: string[];
   url: string;
+  featured?: boolean;
   imagePosition?: 'left' | 'right';
 }
 
-export const Project = ({ description, image, skills, title, url, subtitle, imagePosition }: ProjectProps) => {
+export const Project = ({ description, image, skills, title, url, subtitle, imagePosition, featured }: ProjectProps) => {
   return (
     <div 
-      className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`} 
+      className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''} ${featured ? styles.featured : ''}`} 
     >
-      <Image
-        src={image}
-        alt={`Proyecto de ${title}`}
-        width={400}
-        height={250}
-      />
+      <div className={styles.brandFrame}>
+        {image ? <Image src={image} alt={`Marca de ${title}`} width={220} height={160} unoptimized /> : <span className={styles.wordmark}>{title}</span>}
+      </div>
       <div 
         className={`${styles.project__info}`}
       >
@@ -39,12 +37,9 @@ export const Project = ({ description, image, skills, title, url, subtitle, imag
               <span key={index}>{ skill }</span>
           ))}
         </div>
-        <div className={styles.project__info__button}>
-          <Link href={url} target='_blank'>
-            Ver más información
-            <FaAnglesRight />
-          </Link>
-        </div>
+        {url && <div className={styles.project__info__button}>
+          <Link href={url} target="_blank" rel="noopener noreferrer">Ver repositorio <FaAnglesRight /></Link>
+        </div>}
       </div>
     </div>
   )

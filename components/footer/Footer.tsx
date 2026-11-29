@@ -9,11 +9,11 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footer__container}>
         <Link href="/">
-          <Image src='/img/icon-dark.svg' alt='Yefercode Icon' width={59} height={50} />
+          <Image src='/img/icon-dark.svg' alt='YeferTech Icon' width={59} height={50} />
         </Link>
         <div className={styles.footer__text}>
           <p>
-            © {year} Yefercode. Desarrollado por Camilo Zaque con ❤️
+            © {year} YeferTech. Desarrollado por Camilo Zaque con ❤️
           </p>
         </div>
       </div>
