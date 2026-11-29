@@ -121,3 +121,6 @@ img {
 @media(prefers-color-scheme:dark) { body:not(.light-theme) .yefertech-brand .brand-light { display:none; } body:not(.light-theme) .yefertech-brand .brand-dark { display:block; } }
 body.dark-theme .yefertech-brand .brand-light { display:none; }
 body.dark-theme .yefertech-brand .brand-dark { display:block; }
+
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}

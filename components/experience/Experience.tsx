@@ -6,7 +6,7 @@ import styles from './Experience.module.css';
 export const Experience = () => {
   const { t } = useLanguage();
   return (
-    <section className={styles.experience}>
+    <section id="experiencia" className={styles.experience}>
       <div className={styles.experience__container}>
         <Title title={t("Experiencia","Experience")} smallTitle={t("Actividades","Activities")} />
         <Work

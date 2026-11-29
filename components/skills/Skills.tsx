@@ -84,7 +84,7 @@ const backendSkills: SkillsList = {
 export const Skills = () => {
   const { t } = useLanguage();
   return (
-    <section className={styles.skills}>
+    <section id="habilidades" className={styles.skills}>
       <div className={styles.skills__container}>
         <Title smallTitle={t("Herramientas","Tools")} title={t("Habilidades","Skills")} />
         <SkillSection 
