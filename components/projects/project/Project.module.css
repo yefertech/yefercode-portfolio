@@ -123,59 +123,40 @@
 .project__right {
   flex-direction: row-reverse;
 }
-.brandFrame {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 180px;
-  padding: 24px;
-  border-radius: 20px;
-  flex-shrink: 0;
-  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--c-blue-100) 9%, transparent), transparent 75%), var(--bg-primary);
-  border: 1px solid color-mix(in srgb, var(--text-color-two) 12%, transparent);
-  transition: background .3s ease, border-color .3s ease;
-}
 
-:global(.dark-theme) .brandFrame {
-  background: radial-gradient(ellipse at 50% 40%, #243c56 0%, #14283d 48%, #10243a 100%);
-  border-color: #29465f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(body:not(.light-theme)) .brandFrame {
-    background: radial-gradient(ellipse at 50% 40%, #243c56 0%, #14283d 48%, #10243a 100%);
-    border-color: #29465f;
-  }
-}
-
-.brandFrame img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 150px;
-  object-fit: contain;
-  border-radius: 12px;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .12));
-}
-
-/* Preserve the original colors and a compact contrast surface only for
-   dark wordmarks, rather than a full-width white panel. */
-.brandFrame img[src$="/iris.png"] {
-  background: #f0f4f8;
-  padding: 12px;
-  max-width: 85%;
-}
-.wordmark { color: var(--text-color-one); font-weight: 700; font-size: 22px; text-align: center; }
-.featured {
-  border: 1px solid color-mix(in srgb, var(--c-blue-100) 55%, transparent);
-  border-radius: 24px;
-  padding: 24px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--c-blue-100) 7%, transparent), transparent 70%);
-}
-.project__info { min-width: 0; }
-@media (max-width: 767px) {
-  .brandFrame { min-height: 160px; margin-bottom: 20px; }
-  .featured { padding: 16px; }
-}
-@media (min-width: 768px) { .brandFrame { width: 36%; } }
-@supports not (animation-timeline: view()) { .project { animation: none; } }
+.brandFrame { display:grid; place-items:center; width:100%; padding:8px; flex-shrink:0; background:none; border:0; }
+.brandFrame img { width:clamp(100px, 16vw, 150px); height:auto; max-height:150px; object-fit:contain; filter:none; }
+.featured { border:1px solid color-mix(in srgb, var(--c-blue-100) 35%, transparent); border-radius:24px; padding:24px; background:none; }
+.project__info { min-width:0; flex:1; }
+.project__info h3 { flex-wrap:wrap; }
+.project__info h3 span { font-size:11px; }
+.project__info__button { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.project__info__button button, .dialogFooter button { font:inherit; color:var(--text-color-one-invert); background:var(--c-blue-200); border:0; border-radius:12px; padding:10px 16px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; min-height:44px; }
+.project__info__button button { color:white; }
+.project__info__button button:hover, .dialogFooter button:hover { background:#0751b3; color:white; }
+@media(min-width:768px) { .brandFrame { width:30%; } .project__info__button { justify-content:flex-start; } }
+@media(max-width:767px) { .brandFrame { margin-bottom:16px; } .featured { padding:16px; } }
+@supports not (animation-timeline: view()) { .project { animation:none; } }
+.dialog { position:fixed; inset:0; margin:auto; width:min(720px, calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid color-mix(in srgb, var(--text-color-two) 20%, transparent); border-radius:22px; background:var(--bg-primary); color:var(--text-color-one); text-align:left; overflow:auto; overscroll-behavior:contain; box-shadow:0 24px 80px #0004; }
+.dialog::backdrop { background:rgba(3,12,24,.68); backdrop-filter:blur(4px); }
+.dialog[open] { animation:modalIn .18s ease-out; }
+@keyframes modalIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.dialogContent { display:flex; flex-direction:column; }
+.dialogHeader { display:flex; align-items:center; gap:14px; padding:22px 24px; position:sticky; top:0; z-index:1; background:var(--bg-primary); border-bottom:1px solid color-mix(in srgb, var(--text-color-two) 15%, transparent); }
+.dialogHeader img { width:60px; height:60px; object-fit:contain; }
+.dialogHeader h2 { font-size:25px; line-height:1.2; }
+.dialogEyebrow { font-size:12px; color:var(--text-color-two); }
+.close { margin-left:auto; width:44px; height:44px; flex-shrink:0; display:grid; place-items:center; color:var(--text-color-one); background:var(--bg-secondary); border:0; border-radius:12px; cursor:pointer; font-size:22px; }
+.dialogBody { display:grid; gap:24px; padding:24px; font-size:14px; line-height:1.7; }
+.dialogBody h3 { display:flex; align-items:center; gap:8px; font-size:16px; margin-bottom:10px; color:var(--text-color-one); }
+.dialogBody h3 svg { color:var(--c-blue-100); flex-shrink:0; }
+.dialogBody p, .featureList { color:var(--text-color-two); }
+.featureList { padding-left:22px; display:grid; gap:5px; }
+.techList { display:flex; flex-wrap:wrap; gap:8px; }
+.techList span { border:1px solid color-mix(in srgb, var(--text-color-two) 18%, transparent); background:var(--bg-secondary); padding:5px 10px; border-radius:8px; font-size:12px; }
+.note { display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:10px; background:var(--bg-secondary); font-size:12px; }
+.note svg { flex-shrink:0; margin-top:3px; color:var(--c-blue-100); }
+.dialogFooter { position:sticky; bottom:0; display:flex; justify-content:flex-end; align-items:center; gap:16px; padding:14px 24px; background:var(--bg-primary); border-top:1px solid color-mix(in srgb, var(--text-color-two) 15%, transparent); }
+.dialogFooter a { color:var(--text-color-one); }
+.dialogFooter button { color:white; }
+@media(max-width:480px) { .dialog { width:calc(100% - 16px); max-height:calc(100dvh - 16px); border-radius:16px; } .dialogHeader,.dialogBody,.dialogFooter { padding:16px; } .dialogHeader h2 { font-size:20px; } .dialogHeader img { width:44px; height:44px; } }
