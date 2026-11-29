@@ -112,31 +112,6 @@ const projects = [
     ],
     "url": "https://github.com/yefertech/umbral",
     "featured": false
-  },
-  {
-    "title": "Sismo Red",
-    "subtitle": "Prototipo comunitario",
-    "description": "Mediciones compartidas entre dispositivos; no sustituye alertas oficiales.",
-    "image": "/img/projects/brands/sismo.svg",
-    "skills": [
-      "Android",
-      "Supabase"
-    ],
-    "url": "https://github.com/yefertech/Sismo-Red",
-    "featured": false
-  },
-  {
-    "title": "SECOP II Automatizador",
-    "subtitle": "Automatización documental",
-    "description": "Consulta y organización de documentación contractual con acceso autorizado.",
-    "image": "",
-    "skills": [
-      "Electron",
-      "Playwright",
-      "SQLite"
-    ],
-    "url": "",
-    "featured": false
   }
 ];
 
