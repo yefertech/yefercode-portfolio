@@ -6,8 +6,9 @@ import {projectIdentity} from '@/components/branding/projectIdentity';
 import { BrandMark } from '@/components/branding/BrandMarks';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
-import { FiX, FiTarget, FiCode, FiInfo, FiLayers, FiGrid, FiArrowUpRight, FiArrowRight, FiSearch, FiChevronDown, FiFileText, FiShield, FiDatabase, FiMonitor, FiSettings, FiCalendar, FiFolder, FiBarChart, FiZap, FiBookOpen, FiPackage } from 'react-icons/fi';
+import { FiX, FiTarget, FiActivity, FiCode, FiInfo, FiLayers, FiGrid, FiArrowUpRight, FiArrowRight, FiSearch, FiChevronDown, FiFileText, FiShield, FiDatabase, FiMonitor, FiSettings, FiCalendar, FiFolder, FiBarChart, FiZap, FiBookOpen, FiPackage } from 'react-icons/fi';
 import styles from './Project.module.css';
+import {ProjectWorkflow,ProjectModules} from './ProjectWorkflow';
 import { CaseStudy } from './CaseStudy';
 import { ProjectGallery } from './ProjectGallery';
 import { TechnologyIcon, groupTechnologies } from './TechnologyIcon';
@@ -28,7 +29,7 @@ interface ProjectProps {
   note?: string;
 }
 
-type Tab = 'overview'|'features'|'architecture'|'technology';
+type Tab = 'overview'|'workflow'|'features'|'architecture'|'technology';
 const featureIcon=(text:string)=>{
  if(/usuario|user|perfil|profile|permiso|permission|auditor|security|seguridad|access|acceso/i.test(text))return FiShield;
  if(/presupuest|budget|indicador|indicator|report|informe|evaluaci|assessment/i.test(text))return FiBarChart;
@@ -46,7 +47,7 @@ export const Project=({title,subtitle,description,skills,url,isOpen,onDismiss,pu
  const {t,language}=useLanguage();
  const dialog=useRef<HTMLDialogElement>(null),body=useRef<HTMLDivElement>(null),returnFocus=useRef<HTMLElement|null>(null),previousOverflow=useRef('');
  const titleId=useId();const [tab,setTab]=useState<Tab>('overview');const [query,setQuery]=useState('');const [collapsed,setCollapsed]=useState<string[]>([]);
- const tabs:{id:Tab;label:string;Icon:typeof FiCode}[]=[{id:'overview',label:t('Visión general','Overview'),Icon:FiTarget},{id:'features',label:t('Funciones','Features'),Icon:FiGrid},{id:'architecture',label:t('Arquitectura','Architecture'),Icon:FiLayers},{id:'technology',label:t('Tecnologías','Technologies'),Icon:FiCode}];
+ const tabs:{id:Tab;label:string;Icon:typeof FiCode}[]=[{id:'overview',label:t('Visión general','Overview'),Icon:FiTarget},{id:'workflow',label:t('Cómo funciona','How it works'),Icon:FiActivity},{id:'features',label:t('Módulos','Modules'),Icon:FiGrid},{id:'architecture',label:t('Arquitectura','Architecture'),Icon:FiLayers},{id:'technology',label:t('Tecnologías','Technologies'),Icon:FiCode}];
  const navigate=(id:Tab)=>{setTab(id);setQuery('');body.current?.scrollTo({top:0,behavior:'auto'});};
  useEffect(()=>{
   const node=dialog.current;if(!isOpen||!node||node.open)return;
@@ -77,7 +78,8 @@ export const Project=({title,subtitle,description,skills,url,isOpen,onDismiss,pu
      <div className={styles.quickNav}>{tabs.slice(1).map(({id,label,Icon})=><button key={id} type="button" onClick={()=>navigate(id)}><Icon aria-hidden="true"/><span>{label}</span><FiArrowRight aria-hidden="true"/></button>)}</div>
      <ProjectGallery title={title}/>{note&&<p className={styles.note}><FiInfo aria-hidden="true"/>{note}</p>}
     </>}
-    {tab==='features'&&<section><div className={styles.sectionHead}><div><span className={styles.sectionKicker}>{t('Capacidades','Capabilities')}</span><h3>{t('Qué permite hacer','What it enables')}</h3></div><span className={styles.count}>{features.length} {t('funciones','features')}</span></div><div className={styles.featureGrid}>{features.map((feature,i)=>{const Icon=featureIcon(feature);return <article className={styles.featureCard} key={feature} style={{animationDelay:Math.min(i,8)*45+'ms'}}><div className={styles.featureIcon}><Icon aria-hidden="true"/></div><p>{feature}</p><span className={styles.featureNumber}>{String(i+1).padStart(2,'0')}</span></article>})}</div></section>}
+    {tab==='workflow'&&<ProjectWorkflow name={title}/>}
+    {tab==='features'&&<section><ProjectModules name={title}/><div className={styles.originalFeatures}><div className={styles.sectionHead}><div><span className={styles.sectionKicker}>{t('Capacidades','Capabilities')}</span><h3>{t('Qué permite hacer','What it enables')}</h3></div><span className={styles.count}>{features.length} {t('funciones','features')}</span></div><div className={styles.featureGrid}>{features.map((feature,i)=>{const Icon=featureIcon(feature);return <article className={styles.featureCard} key={feature} style={{animationDelay:Math.min(i,8)*45+'ms'}}><div className={styles.featureIcon}><Icon aria-hidden="true"/></div><p>{feature}</p><span className={styles.featureNumber}>{String(i+1).padStart(2,'0')}</span></article>})}</div></div></section>}
     {tab==='architecture'&&<CaseStudy name={title}/>}
     {tab==='technology'&&<section><div className={styles.sectionHead}><div><span className={styles.sectionKicker}>{t('Stack tecnológico','Technology stack')}</span><h3>{t('Herramientas del proyecto','Project technologies')}</h3></div><span className={styles.count}>{technologies.length} {t('tecnologías','technologies')}</span></div><div className={styles.techSearch}><FiSearch aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('Buscar tecnología…','Search technologies…')} aria-label={t('Buscar tecnología','Search technology')}/></div><div className={styles.techGroups}>{groups.map((group,i)=>{const Icon=groupIcons[group.label]??FiCode;const expanded=!!query.trim()||!collapsed.includes(group.label);return <section key={group.label} className={styles.techGroup} style={{animationDelay:Math.min(i,8)*35+'ms'}}><button type="button" className={styles.groupToggle} aria-expanded={expanded} disabled={!!query.trim()} onClick={()=>setCollapsed(v=>v.includes(group.label)?v.filter(x=>x!==group.label):[...v,group.label])}><Icon aria-hidden="true"/><span>{language==='en'?groupLabels[group.label]??group.label:group.label}</span><small>{group.names.length}</small><FiChevronDown className={styles.chevron} aria-hidden="true"/></button>{expanded&&<div className={styles.techList}>{group.names.map(tech=><span key={tech} className={styles.techItem}><TechnologyIcon name={tech}/><span>{tech}</span></span>)}</div>}</section>})}{!groups.length&&<p role="status">{t('No se encontraron tecnologías.','No technologies found.')}</p>}</div></section>}
    </div>

@@ -12,3 +12,5 @@
 .groupToggle>svg,.quickNav button svg{color:var(--brand-ink)}
 .techItem:hover{border-color:var(--brand-border)}
 .repoLink{color:var(--brand-ink);background:var(--brand-tint)}
+
+.modalNav{grid-template-columns:repeat(5,minmax(0,1fr))}.quickNav{grid-template-columns:repeat(2,minmax(0,1fr))}.originalFeatures{margin-top:24px}.originalFeatures .sectionHead{margin-top:8px}@media(max-width:650px){.modalNav{grid-template-columns:repeat(5,minmax(0,1fr))}.modalNav button{font-size:9px;min-height:49px;overflow-wrap:anywhere}.quickNav{grid-template-columns:1fr}}
