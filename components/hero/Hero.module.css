@@ -142,3 +142,5 @@
   }
 }
 .hero__container--image{position:relative;isolation:isolate;max-width:100%;flex-shrink:0}.hero__container--image > img{position:relative;z-index:1;display:block;max-width:100%;height:auto}.hero__container--info{min-width:0}.hero__container--image,.hero__container--info{animation-duration:.8s;animation-timing-function:cubic-bezier(.22,.7,.2,1)}@media(min-width:768px){.hero__container--image{width:36%}}
+
+.hero__container--image{width:min(100%,420px)}@media(min-width:768px){.hero__container--image{width:40%}}
