@@ -1,3 +1,6 @@
+import { FiShield, FiZap, FiCode, FiGlobe, FiTool, FiMonitor, FiDatabase, FiLink } from 'react-icons/fi';
+import { SiNextdotjs, SiVuedotjs } from 'react-icons/si';
+import type { IconType } from 'react-icons';
 import styles from './Work.module.css';
 
 interface WorkProps {
@@ -23,6 +26,18 @@ function WorkGraphic({kind}:{kind:number}){
   <g className={styles.terminals}>{[[8,16],[128,120],[68,8]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="2.6"/>)}</g>
  </svg>;
 }
+const skillIcons: Record<string, IconType> = {
+ 'GovTech': FiGlobe, 'Ciberseguridad': FiShield, 'Cybersecurity': FiShield,
+ 'Automatización': FiZap, 'Automation': FiZap, 'Full-stack': FiCode,
+ 'Next JS': SiNextdotjs, 'Vue JS': SiVuedotjs, 'Express': FiCode, 'REST API': FiLink,
+ 'Mantenimiento de equipos': FiMonitor, 'Equipment maintenance': FiMonitor,
+ 'Soporte en seguridad de datos': FiDatabase, 'Data security support': FiDatabase,
+ 'Reparación de dispositivos': FiTool, 'Device repair': FiTool
+};
+function SkillIcon({skill}:{skill:string}){
+ const Icon=skillIcons[skill]??FiCode;
+ return <Icon className={styles.skillIcon} aria-hidden="true" focusable="false"/>;
+}
 export const Work = ({ date, description, skills, title, lastChild = false, kind=0 }: WorkProps) => {
   return <article data-story="experience" className={styles.work} data-last={lastChild?'true':undefined}>
     <div className={styles.rail} aria-hidden="true"><span className={styles.railTrack}/><span className={styles.railFill}/><span className={styles.node}><i/></span></div>
@@ -30,7 +45,7 @@ export const Work = ({ date, description, skills, title, lastChild = false, kind
     <div className={styles.content}>
       <svg className={styles.corner} viewBox="0 0 90 32" fill="none" aria-hidden="true"><path d="M0 30H24L41 13H63L74 2H90" pathLength="1"/><circle cx="41" cy="13" r="2"/><circle cx="74" cy="2" r="2"/></svg>
       <h3>{title}</h3><p>{description}</p>
-      <div className={styles.skills}>{skills.map((skill,index)=><span key={skill} style={{transitionDelay:index*25+'ms'}}><i aria-hidden="true"/>{skill}</span>)}</div>
+      <div className={styles.skills}>{skills.map((skill,index)=><span key={skill} style={{transitionDelay:index*25+'ms'}}><SkillIcon skill={skill}/>{skill}</span>)}</div>
     </div>
   </article>;
 };
