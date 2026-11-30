@@ -7,6 +7,7 @@ import { useId, useRef } from 'react';
 import { FaAnglesRight } from 'react-icons/fa6';
 import { FiX, FiTarget, FiCheckCircle, FiCode, FiInfo } from 'react-icons/fi';
 import styles from './Project.module.css';
+import { CaseStudy } from './CaseStudy';
 import { ProjectGallery } from './ProjectGallery';
 import { TechnologyIcon, groupTechnologies } from './TechnologyIcon';
 
@@ -71,6 +72,7 @@ export const Project = ({ title, subtitle, description, skills, url, imagePositi
             <section><h3><FiCheckCircle aria-hidden="true"/> {t('Funciones principales','Key features')}</h3><ul className={styles.featureList}>{features.map(feature => <li key={feature}>{feature}</li>)}</ul></section>
             <section><h3><FiCode aria-hidden="true"/> {t('Tecnologías y herramientas','Technologies and tools')}</h3><div className={styles.techGroups}>{groupTechnologies(technologies).map(group => <div key={group.label} className={styles.techGroup}><h4>{language === 'en' ? groupLabels[group.label] ?? group.label : group.label}</h4><div className={styles.techList}>{group.names.map(tech => <span key={tech} className={styles.techItem}><TechnologyIcon name={tech}/><span>{tech}</span></span>)}</div></div>)}</div></section>
 
+            <CaseStudy name={title}/>
             <ProjectGallery title={title}/>
             {note && <p className={styles.note}><FiInfo aria-hidden="true"/><span>{note}</span></p>}
           </div>
