@@ -32,15 +32,17 @@ export const Project = ({ title, subtitle, description, skills, url, imagePositi
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const previousOverflow = useRef('');
+  const returnFocus = useRef<HTMLElement|null>(null);
   const open = () => {
     if (!dialog.current || dialog.current.open) return;
+    returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : trigger.current;
     dialog.current.showModal();
     previousOverflow.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
   };
   const onClose = () => {
     document.body.style.overflow = previousOverflow.current;
-    trigger.current?.focus({ preventScroll: true });
+    (returnFocus.current ?? trigger.current)?.focus({ preventScroll: true });
   };
   return (
     <article data-story="project" className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`}>
@@ -53,7 +55,7 @@ export const Project = ({ title, subtitle, description, skills, url, imagePositi
         <p>{description}</p>
         <div className={styles.project__info__skills}>{skills.map(skill => <span key={skill}><TechnologyIcon name={skill}/>{skill === 'IA' ? t('IA','AI') : skill}</span>)}</div>
         <div className={styles.project__info__button}>
-          <button type="button" ref={trigger} onClick={open} aria-haspopup="dialog">{t('Conocer proyecto','Explore project')} <FaAnglesRight aria-hidden="true"/></button>
+          <button type="button" ref={trigger} id={"project-open-"+title} onClick={open} aria-haspopup="dialog">{t('Conocer proyecto','Explore project')} <FaAnglesRight aria-hidden="true"/></button>
           {url && <Link href={url} target="_blank" rel="noopener noreferrer">{t('Ver repositorio','View repository')} <FaAnglesRight aria-hidden="true"/></Link>}
         </div>
       </div>

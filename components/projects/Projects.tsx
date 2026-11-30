@@ -1,5 +1,6 @@
 'use client';
 import { useLanguage } from '@/components/language/LanguageProvider';
+import { EcosystemMap } from './EcosystemMap';
 import { englishProjects } from './projects.en';
 import { Project, Title } from '@/components'
 import styles from './Projects.module.css'
@@ -372,6 +373,7 @@ export const Projects = () => {
   <section className={styles.projects} id="proyectos">
     <div className={styles.projects__container}>
       <Title title={t("Proyectos","Projects")} smallTitle={t("Ecosistema YeferTech","YeferTech ecosystem")} />
+      <EcosystemMap projects={projects.map(project=>({title:project.title,description:language==='en'?englishProjects[project.title].description:project.description}))}/>
       <div className={styles.projects__list}>
         {projects.map((project, index) => <Project key={project.title} {...project} {...(language === 'en' ? englishProjects[project.title] : {})} imagePosition={index % 2 ? 'right' : 'left'} />)}
       </div>
