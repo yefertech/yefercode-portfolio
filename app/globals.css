@@ -143,3 +143,17 @@ html { scroll-behavior:smooth; scroll-padding-top:90px; }
 ::view-transition-old(root){animation:yeferThemeOut var(--motion-medium) ease both}::view-transition-new(root){animation:yeferThemeIn var(--motion-medium) ease both}
 @keyframes yeferThemeOut{to{opacity:0}}@keyframes yeferThemeIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.motion-language{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* Product-local identity: never change the surrounding YeferTech theme. */
+[data-project-identity="gobernux"]{--brand-light:#004879;--brand-light-signal:#FFCC00;--brand-dark:#8BCDF8;--brand-dark-signal:#FFDA58}
+[data-project-identity="ventanix"]{--brand-light:#1928B7;--brand-light-signal:#6575FF;--brand-dark:#A8B0FF;--brand-dark-signal:#8493FF}
+[data-project-identity="terrux"]{--brand-light:#145C39;--brand-light-signal:#91C9A6;--brand-dark:#8BD7A6;--brand-dark-signal:#B7E6C6}
+[data-project-identity="nexus"]{--brand-light:#0B3466;--brand-light-signal:#EAD2AB;--brand-dark:#8AB9F5;--brand-dark-signal:#EAD2AB}
+[data-project-identity="iris"]{--brand-light:#7634BA;--brand-light-signal:#007BFF;--brand-dark:#D1A0FF;--brand-dark-signal:#65B2FF}
+[data-project-identity="inventux"]{--brand-light:#0B6B47;--brand-light-signal:#20BD6B;--brand-dark:#65DDA3;--brand-dark-signal:#56DF99}
+[data-project-identity="sedeux"]{--brand-light:#006D99;--brand-light-signal:#00CB91;--brand-dark:#65D5FF;--brand-dark-signal:#50E9B7}
+[data-project-identity="don-civico"]{--brand-light:#176E36;--brand-light-signal:#56DF76;--brand-dark:#78E79A;--brand-dark-signal:#B7F5C5}
+[data-project-identity="umbral"]{--brand-light:#006B79;--brand-light-signal:#00C89B;--brand-dark:#64DECB;--brand-dark-signal:#80F04F}
+[data-project-identity]{--brand-ink:var(--brand-light,#0964DC);--brand-signal:var(--brand-light-signal,#00B5E1);--brand-tint:color-mix(in srgb,var(--brand-ink) 7%,var(--bg-primary));--brand-soft:color-mix(in srgb,var(--brand-ink) 12%,var(--bg-primary));--brand-border:color-mix(in srgb,var(--brand-ink) 24%,transparent)}
+@media(prefers-color-scheme:dark){body:not(.light-theme) [data-project-identity]{--brand-ink:var(--brand-dark,#7CDDF2);--brand-signal:var(--brand-dark-signal,#00B5E1)}}
+body.dark-theme [data-project-identity]{--brand-ink:var(--brand-dark,#7CDDF2);--brand-signal:var(--brand-dark-signal,#00B5E1)}

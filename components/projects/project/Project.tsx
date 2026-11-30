@@ -1,6 +1,7 @@
 'use client';
 import { useLanguage } from '@/components/language/LanguageProvider';
 import {OrbitSignal,SignalTrace} from '@/components/motion/MotionPrimitives';
+import {projectIdentity} from '@/components/branding/projectIdentity';
 import { BrandMark } from '@/components/branding/BrandMarks';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -56,7 +57,7 @@ export const Project=({title,subtitle,description,skills,url,isOpen,onDismiss,pu
  },[isOpen]);
  const onClose=()=>{document.body.style.overflow=previousOverflow.current;returnFocus.current?.focus({preventScroll:true});onDismiss();};
  const groups=groupTechnologies(technologies).map(g=>({...g,names:g.names.filter(n=>n.toLowerCase().includes(query.trim().toLowerCase()))})).filter(g=>g.names.length);
- return <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId} onClose={onClose} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
+ return <dialog ref={dialog} data-project-identity={projectIdentity(title).slug} className={styles.dialog} aria-labelledby={titleId} onClose={onClose} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
  <div className={styles.dialogContent}>
   <header className={styles.dialogHeader}>
    <div className={styles.modalMark}><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" className={styles.markGuide}/><circle cx="50" cy="50" r="46" pathLength="1" className={styles.markTrace}/><circle cx="50" cy="4" r="2.5" className={styles.markDot}/><OrbitSignal cx={50} cy={50} r={46}/></svg><BrandMark name={title} compact/></div>
@@ -69,7 +70,7 @@ export const Project=({title,subtitle,description,skills,url,isOpen,onDismiss,pu
     {tab==='overview'&&<>
      <section className={styles.overview}>
       <div className={styles.overviewCopy}><span className={styles.sectionKicker}>{t('El producto','The product')}</span><h3>{description}</h3><div className={styles.techList}>{skills.map(skill=><span key={skill} className={styles.techItem}><TechnologyIcon name={skill}/>{skill==='IA'?t('IA','AI'):skill}</span>)}</div></div>
-      <div className={styles.heroArt} aria-hidden="true"><svg viewBox="0 0 220 220" fill="none"><g className={styles.heroGrid}>{[30,70,110,150,190].map(n=><path key={n} d={`M${n} 12V208M12 ${n}H208`}/>)}</g><circle cx="110" cy="110" r="78" className={styles.heroOrbit}/><circle cx="110" cy="110" r="94" className={styles.heroOrbit}/><SignalTrace d="M8 40H45L62 57H83" delay={200}/><SignalTrace d="M212 180H175L158 163H137" delay={1700}/><g className={styles.heroTrace}>{['M8 40H45L62 57H83','M212 40H175L158 57H137','M8 180H45L62 163H83','M212 180H175L158 163H137'].map(d=><path key={d} d={d} pathLength="1"/>)}</g>{[[8,40],[212,40],[8,180],[212,180]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="3" className={styles.markDot}/>)}</svg><BrandMark name={title}/></div>
+      <div className={styles.heroArt} aria-hidden="true"><svg viewBox="0 0 220 220" fill="none"><g className={styles.heroGrid}>{[30,70,110,150,190].map(n=><path key={n} d={`M${n} 12V208M12 ${n}H208`}/>)}</g><circle cx="110" cy="110" r="78" className={styles.heroOrbit}/><circle cx="110" cy="110" r="94" className={styles.heroOrbit}/><SignalTrace color="var(--brand-signal)" d="M8 40H45L62 57H83" delay={200}/><SignalTrace color="var(--brand-signal)" d="M212 180H175L158 163H137" delay={1700}/><g className={styles.heroTrace}>{['M8 40H45L62 57H83','M212 40H175L158 57H137','M8 180H45L62 163H83','M212 180H175L158 163H137'].map(d=><path key={d} d={d} pathLength="1"/>)}</g>{[[8,40],[212,40],[8,180],[212,180]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="3" className={styles.markDot}/>)}</svg><BrandMark name={title}/></div>
      </section>
      <section className={styles.purpose}><h3><FiTarget aria-hidden="true"/>{t('Propósito','Purpose')}</h3><p>{purpose}</p></section>
      <div className={styles.quickNav}>{tabs.slice(1).map(({id,label,Icon})=><button key={id} type="button" onClick={()=>navigate(id)}><Icon aria-hidden="true"/><span>{label}</span><FiArrowRight aria-hidden="true"/></button>)}</div>
