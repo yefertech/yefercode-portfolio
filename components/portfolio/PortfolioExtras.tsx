@@ -1,13 +1,14 @@
 'use client';
 import { useEffect,useState } from 'react';
 import { useLanguage } from '@/components/language/LanguageProvider';
-import { FiCode,FiShield,FiLayers,FiZap,FiArrowUp,FiGithub,FiLinkedin,FiDownload,FiExternalLink } from 'react-icons/fi';
+import { FiArrowUp,FiGithub,FiLinkedin,FiDownload,FiExternalLink } from 'react-icons/fi';
+import { ExpertiseGraphic } from '@/components/motion/ExpertiseGraphic';
 import { Title } from '@/components';
 import styles from './PortfolioExtras.module.css';
 export function Specializations(){
  const {t}=useLanguage();
- const areas=[{Icon:FiCode,title:t('Ingeniería de software','Software engineering'),description:t('Arquitectura, aplicaciones full-stack y diseño de productos digitales.','Architecture, full-stack applications and digital product design.')},{Icon:FiShield,title:t('Ciberseguridad','Cybersecurity'),description:t('Seguridad de la información, prevención y preparación ante incidentes.','Information security, prevention and incident preparedness.')},{Icon:FiLayers,title:'GovTech',description:t('Digitalización y modernización de la gestión pública.','Digitization and modernization of public administration.')},{Icon:FiZap,title:t('Automatización e IA','Automation and AI'),description:t('Integraciones, procesamiento documental y automatización de procesos.','Integrations, document processing and process automation.')}];
- return <section className={styles.section} id="especialidades"><div className={styles.container}><Title title={t('Áreas de especialización','Areas of expertise')} smallTitle={t('Enfoque profesional','Professional focus')}/><div className={styles.grid}>{areas.map(({Icon,title,description})=><article data-story="area" className={styles.area} key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>;
+ const areas=[{title:t('Ingeniería de software','Software engineering'),description:t('Arquitectura, aplicaciones full-stack y diseño de productos digitales.','Architecture, full-stack applications and digital product design.')},{title:t('Ciberseguridad','Cybersecurity'),description:t('Seguridad de la información, prevención y preparación ante incidentes.','Information security, prevention and incident preparedness.')},{title:'GovTech',description:t('Digitalización y modernización de la gestión pública.','Digitization and modernization of public administration.')},{title:t('Automatización e IA','Automation and AI'),description:t('Integraciones, procesamiento documental y automatización de procesos.','Integrations, document processing and process automation.')}];
+ return <section className={styles.section} id="especialidades"><div className={styles.container}><Title title={t('Áreas de especialización','Areas of expertise')} smallTitle={t('Enfoque profesional','Professional focus')}/><div className={styles.grid}>{areas.map(({title,description},index)=><article data-story="area" className={styles.area} key={title}><ExpertiseGraphic kind={index}/><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>;
 }
 type Repo={name:string;html_url:string;language:string|null;pushed_at:string;stargazers_count:number;fork:boolean};
 type GithubEvent={created_at:string;public:boolean};

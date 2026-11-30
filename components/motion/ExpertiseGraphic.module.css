@@ -1,0 +1,1 @@
+.graphic{display:block;width:100%;height:104px;margin-bottom:12px;color:var(--text-color-two)}.draw{stroke-dasharray:1;stroke-dashoffset:var(--story-draw,0);transition:stroke-dashoffset .12s linear}.node{opacity:calc(.3 + var(--story-progress,1)*.7)}@media(prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0;transition:none}.node{opacity:1}}
