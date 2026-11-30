@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { useLanguage } from '@/components/language/LanguageProvider';
 import { EcosystemMap } from './EcosystemMap';
 import { englishProjects } from './projects.en';
@@ -369,14 +370,13 @@ const projects = [
 
 export const Projects = () => {
   const { t, language } = useLanguage();
+  const [selected, setSelected] = useState<string|null>(null);
   return (
   <section className={styles.projects} id="proyectos">
     <div className={styles.projects__container}>
       <Title title={t("Proyectos","Projects")} smallTitle={t("Ecosistema YeferTech","YeferTech ecosystem")} />
-      <EcosystemMap projects={projects.map(project=>({title:project.title,description:language==='en'?englishProjects[project.title].description:project.description}))}/>
-      <div className={styles.projects__list}>
-        {projects.map((project, index) => <Project key={project.title} {...project} {...(language === 'en' ? englishProjects[project.title] : {})} imagePosition={index % 2 ? 'right' : 'left'} />)}
-      </div>
+      <EcosystemMap onSelect={setSelected} projects={projects.map(project=>({title:project.title,description:language==='en'?englishProjects[project.title].description:project.description}))}/>
+      {projects.map(project => <Project key={project.title} {...project} {...(language === 'en' ? englishProjects[project.title] : {})} isOpen={selected === project.title} onDismiss={() => setSelected(null)} />)}
     </div>
   </section>
 );
