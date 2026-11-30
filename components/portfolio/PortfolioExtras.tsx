@@ -1,7 +1,7 @@
 'use client';
 import { useEffect,useState } from 'react';
 import { useLanguage } from '@/components/language/LanguageProvider';
-import { FiArrowUp,FiGithub,FiLinkedin,FiDownload } from 'react-icons/fi';
+import { FiArrowUp,FiDownload } from 'react-icons/fi';
 import { ExpertiseGraphic } from '@/components/motion/ExpertiseGraphic';
 import { Title } from '@/components';
 import styles from './PortfolioExtras.module.css';
@@ -11,5 +11,5 @@ export function Specializations(){
  return <section className={styles.section} id="especialidades"><div className={styles.container}><Title title={t('Áreas de especialización','Areas of expertise')} smallTitle={t('Enfoque profesional','Professional focus')}/><div className={styles.grid}>{areas.map(({title,description},index)=><article data-story="area" className={styles.area} key={title}><ExpertiseGraphic kind={index}/><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>;
 }
 export { PublicActivity } from './PublicActivity';
-export function Contact(){const {t}=useLanguage();return <section className={styles.section} id="contacto"><div className={styles.container}><Title title={t('Construyamos algo juntos','Let’s build something together')} smallTitle={t('Contacto','Contact')}/><div data-story="contact" className={styles.contact}><p>{t('Desarrollo de software, transformación digital, ciberseguridad y automatización.','Software development, digital transformation, cybersecurity and automation.')}</p><div className={styles.actions}><a href="https://github.com/yefertech" target="_blank" rel="noopener noreferrer"><FiGithub/> GitHub</a><a href="https://www.linkedin.com/in/yeferson-zaque" target="_blank" rel="noopener noreferrer"><FiLinkedin/> LinkedIn</a></div></div></div></section>;}
+export { Contact } from './Contact';
 export function PortfolioUtilities(){const {t}=useLanguage();const [visible,setVisible]=useState(false);const [install,setInstall]=useState<(Event & {prompt:()=>Promise<void>})|null>(null);useEffect(()=>{const scroll=()=>setVisible(window.scrollY>700);scroll();const capture=(e:Event)=>{e.preventDefault();setInstall(e as Event & {prompt:()=>Promise<void>});};window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('beforeinstallprompt',capture);if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});return()=>{window.removeEventListener('scroll',scroll);window.removeEventListener('beforeinstallprompt',capture);};},[]);return <div className={styles.utilities}>{install&&<button onClick={()=>{void install.prompt();setInstall(null);}}><FiDownload/> {t('Instalar','Install')}</button>}{visible&&<a href="#inicio" aria-label={t('Volver al inicio','Back to top')}><FiArrowUp/></a>}</div>;}
