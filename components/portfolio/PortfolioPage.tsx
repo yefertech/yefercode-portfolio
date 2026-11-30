@@ -10,7 +10,7 @@ import { StoryDivider } from '@/components/motion/StoryGraphics';
 export default function PortfolioPage({ initialLanguage = 'es' }: { initialLanguage?: 'es' | 'en' }) {
   return (
     <LanguageProvider initialLanguage={initialLanguage}>
-    <div id="portfolio-story">
+    <div id="portfolio-story" className="portfolio-entry">
       <MotionDirector />
       <Header />
       <div id="inicio"><Hero /></div>

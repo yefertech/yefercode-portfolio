@@ -157,3 +157,8 @@ html { scroll-behavior:smooth; scroll-padding-top:90px; }
 [data-project-identity]{--brand-ink:var(--brand-light,#0964DC);--brand-signal:var(--brand-light-signal,#00B5E1);--brand-tint:color-mix(in srgb,var(--brand-ink) 7%,var(--bg-primary));--brand-soft:color-mix(in srgb,var(--brand-ink) 12%,var(--bg-primary));--brand-border:color-mix(in srgb,var(--brand-ink) 24%,transparent)}
 @media(prefers-color-scheme:dark){body:not(.light-theme) [data-project-identity]{--brand-ink:var(--brand-dark,#7CDDF2);--brand-signal:var(--brand-dark-signal,#00B5E1)}}
 body.dark-theme [data-project-identity]{--brand-ink:var(--brand-dark,#7CDDF2);--brand-signal:var(--brand-dark-signal,#00B5E1)}
+
+/* Non-blocking arrival: content is readable from the first frame. */
+.portfolio-entry{animation:portfolioArrival var(--motion-medium) var(--motion-ease) both}
+@keyframes portfolioArrival{from{opacity:.9}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.portfolio-entry{animation:none!important}}

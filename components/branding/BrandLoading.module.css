@@ -1,0 +1,11 @@
+/* A real route fallback, not a timed splash screen. No progress percentage is invented. */
+.shell{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:var(--text-color-one);background:var(--bg-primary);isolation:isolate}
+.content{display:grid;justify-items:center;text-align:center;gap:8px;max-width:100%}
+.art{position:relative;display:grid;place-items:center;width:clamp(168px,32vw,240px);aspect-ratio:1}
+.diagram{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grid,.guide,.track{stroke:var(--c-blue-100);stroke-width:.8;opacity:.18}.grid{opacity:.07}.guide{stroke-dasharray:2 5}
+.ring,.trace,.ghost{stroke:var(--c-blue-100);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ring,.trace{stroke-dasharray:1;animation:draw var(--motion-draw,850ms) var(--motion-ease,ease) both}.ghost{opacity:.16}
+.terminals{fill:var(--c-blue-100)}.orbit{transform-origin:120px 120px;fill:var(--c-yellow-200);animation:orbit 3.6s linear infinite}.halo{fill:none;stroke:var(--c-yellow-200);opacity:.4}
+.mark{position:relative;display:grid;place-items:center;width:48%;aspect-ratio:1;border-radius:50%;background:var(--bg-secondary);animation:assemble var(--motion-medium,280ms) var(--motion-ease,ease) both}.mark svg{width:64%;height:auto}.name{font-size:clamp(24px,4vw,32px);line-height:1.2;letter-spacing:-.035em}.tagline{font-size:12px;color:var(--text-color-two)}.status{font-size:12px;color:var(--text-color-two);margin-top:10px}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes assemble{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ring,.trace,.orbit,.mark{animation:none!important;stroke-dashoffset:0}.orbit{display:none}}
