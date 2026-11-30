@@ -137,3 +137,9 @@ html { scroll-behavior:smooth; scroll-padding-top:90px; }
 @keyframes yeferSignal{0%{stroke-dashoffset:1;opacity:0}15%{opacity:.85}82%{opacity:.85}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes yeferOrbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.motion-signal,.motion-orbit{display:none!important}}
+
+.motion-language{animation:yeferLanguage var(--motion-medium) var(--motion-ease) both}
+@keyframes yeferLanguage{from{opacity:.82}to{opacity:1}}
+::view-transition-old(root){animation:yeferThemeOut var(--motion-medium) ease both}::view-transition-new(root){animation:yeferThemeIn var(--motion-medium) ease both}
+@keyframes yeferThemeOut{to{opacity:0}}@keyframes yeferThemeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.motion-language{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}

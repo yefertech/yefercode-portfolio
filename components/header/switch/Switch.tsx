@@ -1,4 +1,5 @@
 'use client';
+import {transitionTheme} from '@/components/motion/transition';
 import { useLanguage } from '@/components/language/LanguageProvider';
 import { useEffect, useState } from 'react';
 import styles from './Switch.module.css';
@@ -17,5 +18,5 @@ export const Switch = () => {
     document.body.classList.toggle('dark-theme', isDarkMode);
     document.body.classList.toggle('light-theme', !isDarkMode);
   }, [isDarkMode]);
-  return <label className={styles.switch}><input type="checkbox" aria-label={t("Activar tema oscuro","Enable dark mode")} checked={!!isDarkMode} onChange={e => { const dark = e.target.checked; setIsDarkMode(dark); try { localStorage.setItem('yefertech-theme', dark ? 'dark' : 'light'); } catch {} }} /><span className={styles.slider}/></label>;
+  return <label className={styles.switch}><input type="checkbox" aria-label={t("Activar tema oscuro","Enable dark mode")} checked={!!isDarkMode} onChange={e => { const dark = e.target.checked; transitionTheme(()=>{document.body.classList.toggle('dark-theme',dark);document.body.classList.toggle('light-theme',!dark);setIsDarkMode(dark);}); try { localStorage.setItem('yefertech-theme', dark ? 'dark' : 'light'); } catch {} }} /><span className={styles.slider}/></label>;
 };

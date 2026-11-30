@@ -10,8 +10,12 @@ export function LanguageProvider({children,initialLanguage='es'}: {children: Rea
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = language === 'en' ? 'YeferTech | Portfolio' : 'YeferTech | Portafolio';
+    const root=document.getElementById('portfolio-story');
+    if(root){root.classList.remove('motion-language');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void root.offsetWidth;root.classList.add('motion-language');const done=(event:AnimationEvent)=>{if(event.target===root){root.classList.remove('motion-language');root.removeEventListener('animationend',done);}};root.addEventListener('animationend',done);return()=>{root.classList.remove('motion-language');root.removeEventListener('animationend',done);};}}
+
   }, [language]);
   function setLanguage(value: Language) {
+    if(value===language)return;
     setCurrent(value);
     router.push((value === 'en' ? '/en' : '/') + window.location.hash, {scroll:false});
     try { localStorage.setItem('yefertech-language', value); } catch {}
