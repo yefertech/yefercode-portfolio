@@ -1,8 +1,18 @@
+import { LuLayoutPanelTop } from 'react-icons/lu';
+import { LiaSitemapSolid } from 'react-icons/lia';
+import { BsPhoneFlip, BsReverseLayoutTextWindowReverse } from 'react-icons/bs';
+import { MdOutlineScreenshotMonitor } from 'react-icons/md';
+import { FaUserGear, FaPython, FaSass, FaVuejs, FaChrome } from 'react-icons/fa6';
+import { FaFigma, FaPhp, FaGithub } from 'react-icons/fa';
+import { SiAdobexd, SiGimp, SiExpress, SiPostman, SiRedux, SiSocketdotio, SiDocker } from 'react-icons/si';
+import { TbBrandCSharp } from 'react-icons/tb';
+import { AiOutlineApi } from 'react-icons/ai';
+import { FiShield, FiSearch, FiKey, FiGitBranch, FiZap, FiLayers, FiCheckCircle } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import { SiNextdotjs, SiReact, SiTypescript, SiNodedotjs, SiMongodb, SiStyledcomponents, SiPuppeteer, SiGooglechrome, SiVercel, SiOpenai, SiGoogle, SiGooglesheets, SiGoogledrive, SiSupabase, SiNetlify, SiJsonwebtokens, SiAstro, SiCss3, SiJavascript, SiPwa, SiPostgresql, SiPrisma, SiTailwindcss, SiFlutter, SiDart, SiVite, SiHtml5, SiSvg, SiReactrouter, SiVitest } from 'react-icons/si';
 import { FiCode, FiDatabase, FiFileText, FiGrid, FiLock, FiGlobe, FiImage, FiTool } from 'react-icons/fi';
 
-const brands: Record<string, IconType> = {"Next.js": SiNextdotjs,
+const brands: Record<string, IconType> = {"Wireframing":LuLayoutPanelTop,"Diseño de flujo":LiaSitemapSolid,"Accesibilidad":FaUserGear,"Prototipado":BsReverseLayoutTextWindowReverse,"Diseño responsivo":MdOutlineScreenshotMonitor,"Figma":FaFigma,"Adobe XD":SiAdobexd,"GIMP":SiGimp,"SASS":FaSass,"Vue.js":FaVuejs,"Redux Toolkit":SiRedux,"Socket.IO":SiSocketdotio,"Chrome Developer Tools":FaChrome,"Responsively":BsPhoneFlip,"Express":SiExpress,"Python":FaPython,"C#":TbBrandCSharp,"PHP":FaPhp,"REST API":AiOutlineApi,"Docker":SiDocker,"Postman":SiPostman,"GitHub":FaGithub,"Git":FiGitBranch,"Análisis forense digital":FiSearch,"Seguridad de la información":FiShield,"Control de acceso":FiKey,"Auth.js":FiLock,"Playwright":FiCheckCircle,"OpenRouter":FiZap,"CSS Modules":FiLayers,"Next.js": SiNextdotjs,
 "React": SiReact,
 "TypeScript": SiTypescript,
 "Node.js": SiNodedotjs,
@@ -35,7 +45,7 @@ const brands: Record<string, IconType> = {"Next.js": SiNextdotjs,
 "SVG": SiSvg,
 "React Router": SiReactrouter,
 "Vitest": SiVitest};
-const colors: Record<string, string> = {
+const colors: Record<string, string> = {"Figma":"#A259FF","Adobe XD":"#C53891","GIMP":"#8C8069","SASS":"#CC6699","Vue.js":"#2BAE76","Redux Toolkit":"#7953C7","Socket.IO":"currentColor","Chrome Developer Tools":"#4285F4","Express":"currentColor","Python":"#3776AB","C#":"#8054B3","PHP":"#777BB4","Docker":"#2496ED","Postman":"#E86A33","GitHub":"currentColor","Git":"#F05032","Playwright":"#279B58","OpenRouter":"#7953C7",
   "Next.js": "currentColor",
   "React": "#149ECA",
   "TypeScript": "#3178C6",

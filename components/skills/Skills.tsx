@@ -1,105 +1,27 @@
 'use client';
+import { useState } from 'react';
 import { useLanguage } from '@/components/language/LanguageProvider';
-import { SkillSection, Title } from '@/components';
-import { LuLayoutPanelTop } from "react-icons/lu";
-import { LiaSitemapSolid } from "react-icons/lia";
-import { BsPhoneFlip, BsReverseLayoutTextWindowReverse } from "react-icons/bs";
-import { BiLogoTypescript } from "react-icons/bi";
-import { MdOutlineScreenshotMonitor } from "react-icons/md";
-import { AiOutlineApi } from "react-icons/ai";
-import { FaChrome, FaCss3Alt, FaHtml5, FaNode, FaPython, FaReact, FaSass, FaUserGear, FaVuejs } from "react-icons/fa6";
-import { SiAdobexd, SiExpress, SiGimp, SiNextdotjs, SiPostman, SiRedux, SiSocketdotio, SiTailwindcss, SiPostgresql, SiMongodb, SiSupabase, SiDocker, SiAstro, SiFlutter, SiVite, SiPrisma } from "react-icons/si";
-import { TbBrandCSharp, TbBrandJavascript, TbBrandZapier } from "react-icons/tb";
-import { FaFigma, FaPhp } from "react-icons/fa";
+import { Title } from '@/components/ui/title/Title';
+import { TechnologyIcon } from '@/components/projects/project/TechnologyIcon';
+import { BrandMark } from '@/components/branding/BrandMarks';
+import { projects } from '@/components/projects/projectCatalog';
+import { evidence, skillGroups, englishLabels } from './skillCatalog';
 import styles from './Skills.module.css';
-
-interface SkillItem {
-  Icon: React.ReactNode;
-  text: string;
-}
-
-interface SkillsList {
-  habilities: SkillItem[];
-  tools: SkillItem[];
-}
-
-const designerSkills: SkillsList = {
-  habilities: [
-    { text: 'Wireframing', Icon: LuLayoutPanelTop },
-    { text: 'Diseño de flujo', Icon: LiaSitemapSolid },
-    { text: 'Accesibilidad', Icon: FaUserGear },
-    { text: 'Prototipado', Icon: BsReverseLayoutTextWindowReverse },
-    { text: 'Diseño responsivo', Icon: MdOutlineScreenshotMonitor },
-  ],
-  tools: [
-    { text: 'Figma', Icon: FaFigma },
-    { text: 'Adobe XD', Icon: SiAdobexd },
-    { text: 'GIMP', Icon: SiGimp }
-  ]
-}
-
-const frontendSkills: SkillsList = {
-  habilities: [
-    { text: 'HTML 5', Icon: FaHtml5 },
-    { text: 'CSS 3', Icon: FaCss3Alt },
-    { text: 'SASS', Icon: FaSass },
-    { text: 'JavaScript', Icon: TbBrandJavascript },
-    { text: 'TypeScript', Icon: BiLogoTypescript },
-    { text: 'React JS', Icon: FaReact },
-    { text: 'Vue JS', Icon: FaVuejs },
-    { text: 'Next JS', Icon: SiNextdotjs },
-    { text: 'Redux Toolkit', Icon: SiRedux },
-    { text: 'Socket IO', Icon: SiSocketdotio },
-    { text: 'Tailwind CSS', Icon: SiTailwindcss },
-    { text: 'Astro', Icon: SiAstro },
-    { text: 'Vite', Icon: SiVite },
-    { text: 'Flutter', Icon: SiFlutter },
-  ],
-  tools: [
-    { text: 'Chrome Developer Tools', Icon: FaChrome },
-    { text: 'Responsively', Icon: BsPhoneFlip },
-  ]
-}
-
-const backendSkills: SkillsList = {
-  habilities: [
-    { text: 'Node JS', Icon: FaNode },
-    { text: 'Express JS', Icon: SiExpress },
-    { text: 'Python', Icon: FaPython },
-    { text: 'C#', Icon: TbBrandCSharp },
-    { text: 'PHP', Icon: FaPhp },
-    { text: 'REST API', Icon: AiOutlineApi },
-    { text: 'PostgreSQL', Icon: SiPostgresql },
-    { text: 'MongoDB', Icon: SiMongodb },
-    { text: 'Supabase', Icon: SiSupabase },
-    { text: 'Prisma', Icon: SiPrisma },
-    { text: 'Docker', Icon: SiDocker },
-    { text: 'JWT', Icon: TbBrandZapier },
-  ],
-  tools: [
-    { text: 'Postman', Icon: SiPostman },
-  ]
-}
-
-export const Skills = () => {
-  const { t } = useLanguage();
-  return (
-    <section id="habilidades" className={styles.skills}>
-      <div className={styles.skills__container}>
-        <Title smallTitle={t("Herramientas","Tools")} title={t("Habilidades","Skills")} />
-        <SkillSection 
-          title={t('Diseñador UI/UX','UI/UX Designer')}
-          skills={designerSkills}
-        />
-        <SkillSection 
-          title={t('Desarrollador Frontend','Frontend Developer')}
-          skills={frontendSkills}
-        />
-        <SkillSection 
-          title={t('Desarrollador Backend','Backend Developer')}
-          skills={backendSkills}
-        />
-      </div>
-    </section>
-  )
-}
+const aliases:Record<string,string[]>={'Playwright':['Playwright Core'],'CSS':['CSS Modules'],'JavaScript':['JavaScript'],'Node.js':['Node.js']};
+const documented=(name:string)=>projects.filter(p=>p.technologies.some(v=>v===name||(aliases[name]??[]).includes(v))).map(p=>p.title);
+export const Skills=()=>{
+ const {t,language}=useLanguage();const [category,setCategory]=useState('all');const [mode,setMode]=useState('all');const [query,setQuery]=useState('');const [selected,setSelected]=useState('Next.js');
+ const label=(name:string)=>language==='en'?englishLabels[name]??name:name;
+ const confirmed=evidence[selected]??[];
+ const declared=documented(selected).filter(name=>!confirmed.includes(name));
+ const matches=(name:string)=> (mode==='all'||(mode==='verified'?!!evidence[name]?.length:!evidence[name]?.length)) && (!query.trim()||(name+' '+label(name)).toLowerCase().includes(query.trim().toLowerCase()));
+ const shown=skillGroups.filter(g=>category==='all'||g.id===category).map(g=>({...g,items:g.items.filter(matches)})).filter(g=>g.items.length);
+ const openProject=(name:string)=>window.dispatchEvent(new CustomEvent('yefertech:open-project',{detail:name}));
+ const choose=(name:string)=>{setSelected(name);};
+ return <section id="habilidades" className={styles.skills}><div className={styles.skills__container}><Title smallTitle={t('Stack tecnológico','Technology stack')} title={t('Habilidades','Skills')}/>
+ <p className={styles.intro}>{t('Explora las herramientas por área y descubre su relación con los proyectos del ecosistema.','Explore tools by area and discover their connection to ecosystem projects.')}</p>
+ <div className={styles.controls}><div className={styles.filters} role="group" aria-label={t('Áreas','Areas')}>{[['all',t('Todas','All')],...skillGroups.map(g=>[g.id,t(g.title,g.en)])].map(([id,title])=><button key={id} type="button" aria-pressed={category===id} onClick={()=>setCategory(id)}>{title}</button>)}</div><div className={styles.searchRow}><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('Buscar tecnología…','Search technologies…')} aria-label={t('Buscar tecnología','Search technologies')}/><select value={mode} onChange={e=>setMode(e.target.value)} aria-label={t('Tipo de evidencia','Evidence type')}><option value="all">{t('Todo el stack','Entire stack')}</option><option value="verified">{t('Con evidencia de manifiesto','With manifest evidence')}</option><option value="other">{t('Otros conocimientos o declaraciones','Other skills or declarations')}</option></select></div></div>
+ <div className={styles.workspace}><div className={styles.groups}>{shown.map(g=><article key={g.id} className={styles.group} data-story="skill-category"><header className={styles.groupHeader}><svg viewBox="0 0 128 128" aria-hidden="true" className={styles.graphic} fill="none"><circle cx="64" cy="64" r="60" className={styles.guide}/>{g.paths.map(d=><g key={d}><path d={d} className={styles.ghost}/><path d={d} className={styles.trace} pathLength="1"/></g>)}<circle cx="64" cy="4" r="2.5" className={styles.dot}/><circle cx="124" cy="64" r="2.5" className={styles.dot}/></svg><div><h3>{t(g.title,g.en)}</h3><p>{t(g.description,g.descriptionEn)}</p></div></header><div className={styles.chips}>{g.items.map((name,i)=><button key={name} type="button" aria-pressed={selected===name} onClick={()=>choose(name)} className={styles.chip} style={{transitionDelay:Math.min(i,12)*12+'ms'}}><TechnologyIcon name={name}/><span>{label(name)}</span></button>)}</div></article>)}{!shown.length&&<p role="status">{t('No se encontraron tecnologías.','No technologies found.')}</p>}</div>
+ <aside className={styles.inspector} aria-label={t('Tecnología seleccionada','Selected technology')}><div className={styles.inspectorInner}><div className={styles.eyebrow}>{t('Conexión tecnológica','Technology connection')}</div><div className={styles.selected} key={selected}><TechnologyIcon name={selected}/><h3>{label(selected)}</h3></div><div aria-live="polite"><p className={styles.status}>{confirmed.length?t('Evidencia en manifiestos de proyectos','Evidence in project manifests'):declared.length?t('Declarado en el portafolio; sin confirmación en manifiestos','Declared in portfolio; not confirmed in manifests'):t('Conocimiento adicional; sin vínculo documentado en estos nueve proyectos.','Additional knowledge; no documented link in these nine projects.')}</p><div className={styles.network} key={selected}>{confirmed.map((name,i)=><div key={name} className={styles.branch}><svg viewBox="0 0 24 44" aria-hidden="true"><path d="M12 0V22H24" pathLength="1" style={{animationDelay:i*65+'ms'}}/></svg><button type="button" onClick={()=>openProject(name)} aria-haspopup="dialog"><BrandMark name={name} compact/><span>{name}</span></button></div>)}</div>{declared.length>0&&<div className={styles.declared}><p>{t('Otras relaciones declaradas (sin verificar en manifiesto)','Other declared links (not verified in manifest)')}</p>{declared.map(name=><button key={name} type="button" onClick={()=>openProject(name)} aria-haspopup="dialog">{name}</button>)}</div>}</div><p className={styles.note}>{t('El vínculo se basa en dependencias directas o en el stack declarado. No certifica dominio, uso en producción ni integración entre productos.','Links are based on direct dependencies or the declared stack. They do not certify proficiency, production use or product integrations.')}</p></div></aside></div>
+ </div></section>;
+};
