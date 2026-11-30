@@ -1,7 +1,7 @@
 'use client';
 import { useLanguage } from '@/components/language/LanguageProvider';
 import { ProjectOrbit } from '@/components/motion/StoryGraphics';
-import Image from 'next/image';
+import { BrandMark } from '@/components/branding/BrandMarks';
 import Link from 'next/link';
 import { useId, useRef } from 'react';
 import { FaAnglesRight } from 'react-icons/fa6';
@@ -25,7 +25,7 @@ interface ProjectProps {
   note?: string;
 }
 
-export const Project = ({ title, subtitle, description, image, skills, url, imagePosition, purpose, features, technologies, note }: ProjectProps) => {
+export const Project = ({ title, subtitle, description, skills, url, imagePosition, purpose, features, technologies, note }: ProjectProps) => {
   const { t, language } = useLanguage();
   const groupLabels: Record<string,string> = {'Lenguajes y arquitectura':'Languages and architecture','Datos y almacenamiento':'Data and storage','Documentos y multimedia':'Documents and multimedia','Seguridad e identidad':'Security and identity','Automatización y servicios':'Automation and services','Interfaz y experiencia':'Interface and user experience','Otras herramientas':'Other tools'};
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,7 +46,7 @@ export const Project = ({ title, subtitle, description, image, skills, url, imag
     <article data-story="project" className={`${styles.project} ${imagePosition === 'right' ? styles.project__right : ''}`}>
       <div className={styles.brandFrame}>
         <ProjectOrbit />
-        <Image src={image} alt={t('Marca de','Logo of') + ' ' + title} width={180} height={180} unoptimized />
+        <BrandMark name={title} label={t("Marca de","Logo of")+" "+title}/>
       </div>
       <div className={styles.project__info}>
         <h3>{title} <span>{subtitle}</span></h3>
@@ -60,7 +60,7 @@ export const Project = ({ title, subtitle, description, image, skills, url, imag
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId} onClose={onClose} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         <div className={styles.dialogContent}>
           <header className={styles.dialogHeader}>
-            <Image src={image} alt="" width={60} height={60} unoptimized />
+            <BrandMark name={title} compact/>
             <div><span className={styles.dialogEyebrow}>{subtitle}</span><h2 id={titleId}>{title}</h2></div>
             <button type="button" className={styles.close} aria-label={t("Cerrar ficha del proyecto","Close project details")} onClick={() => dialog.current?.close()}><FiX aria-hidden="true"/></button>
           </header>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || 'https://yefertech.netlify.app'),
   alternates: {canonical:'/',languages:{es:'/',en:'/en'}},
   manifest: '/manifest.webmanifest',
-  icons: {icon:'/img/yefertech-light.png',apple:'/img/yefertech-light.png'},
+  icons: {icon:'/img/yefertech-light.svg',apple:'/img/yefertech-light.png'},
   title: 'YeferTech | Portafolio',
   description: 'Ingeniería de software, ciberseguridad, GovTech y automatización. Conoce el ecosistema de proyectos YeferTech.',
   authors: [{ name: 'Yeferson Camilo Zaque' }],
