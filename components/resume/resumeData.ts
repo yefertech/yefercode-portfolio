@@ -2,7 +2,7 @@ export const resumeData = {
   "name": "Yeferson Camilo Zaque Bautista",
   "es": {
     "role": "Ingeniero de Sistemas | Desarrollo de software y seguridad informática",
-    "profile": "Ingeniero de Sistemas con experiencia en desarrollo web full-stack, soporte tecnológico y gestión TIC en el sector público. Diseño soluciones para modernizar procesos administrativos, organizar información y fortalecer la seguridad digital, con énfasis en trazabilidad, automatización y experiencia de usuario.",
+    "profile": "Ingeniero de Sistemas orientado al desarrollo de software full-stack, infraestructura TIC y seguridad de la información. Experiencia en Gobierno Digital municipal, automatización de procesos administrativos, soporte de redes y apoyo técnico a la contratación y supervisión TIC.",
     "sections": [
       [
         "Experiencia profesional",
@@ -15,7 +15,7 @@ export const resumeData = {
           [
             "Fortalecimiento de infraestructura tecnológica | Alcaldía de Gachetá",
             "20 ene. - 31 dic. 2025",
-            "PSP-017-2025. Mantenimiento de hardware, software y redes Ethernet/Wi-Fi; soporte presencial y remoto, pruebas de seguridad, control de acceso, atención de malware, capacitación, inventario y supervisión TIC."
+            "PSP-017-2025. Mantenimiento de hardware, software y redes Ethernet/Wi-Fi; soporte presencial y remoto, pruebas de seguridad, control de acceso, atención de malware, capacitación, inventario y apoyo a la supervisión TIC."
           ],
           [
             "Fortalecimiento de infraestructura tecnológica | Alcaldía de Gachetá",
@@ -63,49 +63,24 @@ export const resumeData = {
         "Proyectos seleccionados",
         [
           [
-            "Gobernux",
+            "GobernUX",
             "",
-            "Gestión contractual y presupuestal, obligaciones, supervisión, informes de pago y documentos."
-          ],
-          [
-            "Ventanix",
-            "",
-            "Prototipo de correspondencia y PQRSD: radicación, asignación, términos y seguimiento."
+            "Gestión contractual y presupuestal: obligaciones, supervisión, informes de pago y generación documental. Next.js, TypeScript y MongoDB."
           ],
           [
             "TerrUX",
             "",
-            "Planeación territorial, metas, proyectos BPIN, conciliación de fuentes y ejecución presupuestal."
+            "Planeación territorial: metas del plan de desarrollo, proyectos BPIN, conciliación de fuentes y seguimiento presupuestal. Next.js y MongoDB."
           ],
           [
-            "Nexus",
+            "InventUX",
             "",
-            "Gobierno Digital, controles de seguridad, evidencias, diagnóstico y gestión TIC local."
+            "Gestión de activos tecnológicos: inventario, custodia, préstamos, mantenimiento y auditoría física. React, Next.js y MongoDB."
           ],
           [
-            "IRIS",
+            "Filesoft",
             "",
-            "Proyecto académico en desarrollo: escenarios de preparación ante incidentes y evidencia sintética."
-          ],
-          [
-            "Inventux",
-            "",
-            "Inventarios, custodia, préstamos, mantenimiento y auditoría física de activos."
-          ],
-          [
-            "SedeUX",
-            "",
-            "Extracción documental, OCR, clasificación asistida y preparación editorial para publicación manual."
-          ],
-          [
-            "Don Cívico Digital",
-            "",
-            "Recursos educativos interactivos, infografías y actividades de sensibilización."
-          ],
-          [
-            "Umbral",
-            "",
-            "Aprendizaje por cursos, práctica adaptativa, simulacros y seguimiento local del progreso."
+            "Gestión de correspondencia: asignación a responsables, seguimiento de estados y respuestas. React, TypeScript, API REST con Express y MongoDB."
           ]
         ]
       ],
@@ -143,7 +118,7 @@ export const resumeData = {
   },
   "en": {
     "role": "Systems Engineer | Software development and information security",
-    "profile": "Systems engineer with experience in full-stack web development, technical support and public-sector IT management. I design solutions to modernize administrative processes, organize information and strengthen digital security, focusing on traceability, automation and user experience.",
+    "profile": "Systems engineer focused on full-stack software development, IT infrastructure and information security. Experience in municipal digital government, administrative process automation, network support and technical support for IT procurement and contract supervision.",
     "sections": [
       [
         "Professional experience",
@@ -156,7 +131,7 @@ export const resumeData = {
           [
             "IT infrastructure development | Gachetá municipal government",
             "20 Jan - 31 Dec 2025",
-            "PSP-017-2025. Hardware, software and Ethernet/Wi-Fi maintenance; onsite and remote support, security testing, access control, malware response, training, inventory and IT supervision support."
+            "PSP-017-2025. Hardware, software and Ethernet/Wi-Fi maintenance; onsite and remote support, security testing, access control, malware response, training, inventory and IT contract supervision support."
           ],
           [
             "IT infrastructure development | Gachetá municipal government",
@@ -204,49 +179,24 @@ export const resumeData = {
         "Selected projects",
         [
           [
-            "Gobernux",
+            "GobernUX",
             "",
-            "Contract and budget management, obligations, supervision, payment reports and documents."
-          ],
-          [
-            "Ventanix",
-            "",
-            "Correspondence and citizen request prototype: registration, assignment, deadlines and tracking."
+            "Contract and budget management: obligations, supervision, payment reports and document generation. Next.js, TypeScript and MongoDB."
           ],
           [
             "TerrUX",
             "",
-            "Territorial planning, targets, BPIN projects, source reconciliation and budget execution."
+            "Territorial planning: development plan targets, BPIN projects, source reconciliation and budget tracking. Next.js and MongoDB."
           ],
           [
-            "Nexus",
+            "InventUX",
             "",
-            "Digital government, security controls, evidence, assessment and local IT management."
+            "IT asset management: inventory, custody, loans, maintenance and physical audits. React, Next.js and MongoDB."
           ],
           [
-            "IRIS",
+            "Filesoft",
             "",
-            "Academic project in development: incident preparedness scenarios and synthetic evidence."
-          ],
-          [
-            "Inventux",
-            "",
-            "Inventory, custody, loans, maintenance and physical asset audits."
-          ],
-          [
-            "SedeUX",
-            "",
-            "Document extraction, OCR, assisted classification and editorial preparation for manual publishing."
-          ],
-          [
-            "Don Cívico Digital",
-            "",
-            "Interactive educational resources, infographics and awareness activities."
-          ],
-          [
-            "Umbral",
-            "",
-            "Course-based learning, adaptive practice, mock exams and local progress tracking."
+            "Correspondence management: assignment to responsible staff, status tracking and responses. React, TypeScript, Express REST API and MongoDB."
           ]
         ]
       ],
