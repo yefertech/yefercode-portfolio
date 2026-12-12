@@ -5,7 +5,7 @@ import styles from './NetworksLinks.module.css';
 
 const networks = {
   github: 'https://github.com/yefertech',
-  linkedin: 'https://www.linkedin.com/in/yeferson-zaque',
+  linkedin: 'https://www.linkedin.com/in/yefertech/',
 }
 
 export const NetworksLinks = () => {
