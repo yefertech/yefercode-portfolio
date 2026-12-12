@@ -1,35 +1,6 @@
 'use client';
-import { useLanguage } from '@/components/language/LanguageProvider';
-import { Title, Work } from '@/components';
+import {useLanguage} from '@/components/language/LanguageProvider';
+import {Title,Work} from '@/components';
 import styles from './Experience.module.css';
-
-export const Experience = () => {
-  const { t } = useLanguage();
-  return (
-    <section id="experiencia" className={styles.experience}>
-      <div className={styles.experience__container}>
-        <Title title={t("Experiencia","Experience")} smallTitle={t("Actividades","Activities")} />
-        <Work kind={0}
-          date={t("Enfoque profesional actual","Current professional focus")}
-          title={t("Ingeniería de software y Gobierno Digital","Software engineering and digital government")}
-          description={t("Diseño de soluciones para gestión institucional, correspondencia, planeación territorial, inventarios, seguridad de la información y automatización documental.","Designing solutions for institutional administration, correspondence, territorial planning, inventory, information security and document automation.")}
-          skills={['GovTech', t('Ciberseguridad','Cybersecurity'), t('Automatización','Automation'), 'Full-stack']}
-        />
-        <Work kind={1}
-          date={t("Febrero - Octubre 2023","February – October 2023")}
-          description={t("Diseño, desarrollo y despliegue de soluciones web personalizadas y eficientes, realizando la creación de experiencias de usuario atractivas y funcionales, desde el concepto inicial hasta la implementación, usando lenguajes de programación front-end y back-end, con enfoque en la optimización del rendimiento y la usabilidad.","Designed, developed and deployed efficient custom web solutions, creating engaging and functional user experiences from concept to implementation using frontend and backend programming, with a focus on performance and usability.")}
-          title={t("Desarrollador Web Freelancer","Freelance Web Developer")}
-          skills={['Next JS', 'Vue JS', 'Express', 'REST API']}
-        />
-        <Work kind={2}
-          date={t("Octubre - Diciembre 2022","October – December 2022")}
-          description={t("Como profesional de apoyo en mantenimiento de equipos, soporte en seguridad de datos y reparación de dispositivos, mi enfoque se centra en garantizar el funcionamiento óptimo de los equipos, proteger la integridad de los datos y solucionar cualquier problema relacionado con los dispositivos.","Provided equipment maintenance, data security support and device repair, focusing on reliable operation, data integrity and troubleshooting.")}
-          title={t("Apoyo mantenimiento a equipos de la entidad","Institutional IT equipment maintenance support")}
-          skills={[t('Mantenimiento de equipos','Equipment maintenance'), t('Soporte en seguridad de datos','Data security support'), t('Reparación de dispositivos','Device repair')]}
-          lastChild
-        />
-        
-      </div>
-    </section>
-  )
-}
+const records=[["Gestión administrativa y tecnológica","Administrative and IT management","19 ene. 2026 - actualidad","19 Jan 2026 - present","PSP-007-2026","Desarrollo de software interno, planificación de Active Directory, seguridad de red, mantenimiento y soporte. Apoyo precontractual y a supervisión TIC; transparencia web, políticas TIC, MIPG, inventario y sensibilización digital.","Internal software development, Active Directory planning, network security, maintenance and support. IT procurement and supervision support, website transparency, IT policies, asset inventory and security awareness.",["Active Directory","GovTech","Automatización","Ciberseguridad"]],["Fortalecimiento de infraestructura tecnológica","IT infrastructure development","20 ene. - 31 dic. 2025","20 Jan - 31 Dec 2025","PSP-017-2025","Mantenimiento de hardware, software y redes Ethernet/Wi-Fi; soporte presencial y remoto, pruebas de seguridad, control de acceso, atención de malware, capacitación, inventario y supervisión TIC.","Hardware, software and Ethernet/Wi-Fi maintenance; onsite and remote support, security testing, access control, malware response, training, inventory and IT supervision support.",["Redes","Ciberseguridad","Inventario TIC"]],["Fortalecimiento de infraestructura tecnológica","IT infrastructure development","1 ago. - 31 dic. 2024","1 Aug - 31 Dec 2024","PSP-132-2024","Mantenimiento preventivo y correctivo, actualizaciones, soporte, pruebas de seguridad, protección de recursos compartidos, inventario e informes técnicos; apoyo a supervisión de conectividad y equipos.","Preventive and corrective maintenance, updates, support, security testing, shared-resource protection, inventory and technical reports; connectivity and equipment supervision support.",["Mantenimiento","Redes","Ciberseguridad"]],["Fortalecimiento de infraestructura tecnológica","IT infrastructure development","26 ene. - 25 jul. 2024","26 Jan - 25 Jul 2024","PSP-034-2024","Apoyo a Vive Digital y conectividad comunitaria; mantenimiento de equipos y redes, asistencia técnica, pruebas de seguridad, seguimiento de malware, capacitación, inventario y apoyo a supervisión TIC.","Vive Digital and community connectivity support; equipment and network maintenance, technical assistance, security testing, malware tracking, training, inventory and IT supervision support.",["Vive Digital","Redes","Soporte TI"]],["Desarrollador web freelance","Freelance web developer","Feb. - oct. 2023","Feb - Oct 2023","","Desarrollo y despliegue de soluciones web personalizadas, interfaces responsivas e integración de API REST, con enfoque en rendimiento y usabilidad.","Development and deployment of custom web solutions, responsive interfaces and REST API integration, focusing on performance and usability.",["Next JS","Vue JS","Express","REST API"]],["Apoyo a la gestión documental y mantenimiento de equipos","Records management and equipment maintenance support","28 oct. - 31 dic. 2022","28 Oct - 31 Dec 2022","PSA-192-2022","Apoyo al mantenimiento preventivo y correctivo de equipos y periféricos, seguimiento de virus, protección de recursos digitales en red y organización de archivos físicos y digitales.","Support for preventive and corrective maintenance of computers and peripherals, virus incident tracking, network resource protection and physical and digital records organization.",["Mantenimiento de equipos","Soporte en seguridad de datos","Gestión documental"]]];
+export const Experience=()=>{const {t}=useLanguage();return <section id="experiencia" className={styles.experience}><div className={styles.experience__container}><Title title={t('Experiencia','Experience')} smallTitle={t('Trayectoria profesional','Professional background')}/>{records.map((r,i)=><Work key={i} index={i} kind={i===4?1:i===0?0:2} date={t(r[2] as string,r[3] as string)} title={t(r[0] as string,r[1] as string)} description={(r[4]?t('Alcaldía Municipal de Gachetá','Gachetá municipal government')+' · '+r[4]+'. ':'')+t(r[5] as string,r[6] as string)} skills={(r[7] as string[]).map(s=>t(s,({'Automatización':'Automation','Ciberseguridad':'Cybersecurity','Redes':'Networking','Inventario TIC':'IT inventory','Mantenimiento':'Maintenance','Soporte TI':'IT support','Mantenimiento de equipos':'Equipment maintenance','Soporte en seguridad de datos':'Data security support','Gestión documental':'Records management'} as Record<string,string>)[s]??s))} lastChild={i===records.length-1}/>)}</div></section>};

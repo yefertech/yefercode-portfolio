@@ -10,6 +10,7 @@ interface WorkProps {
   skills: string[];
   lastChild?: boolean;
   kind?: number;
+  index?: number;
 }
 
 const drawings = [
@@ -38,10 +39,10 @@ function SkillIcon({skill}:{skill:string}){
  const Icon=skillIcons[skill]??FiCode;
  return <Icon className={styles.skillIcon} aria-hidden="true" focusable="false"/>;
 }
-export const Work = ({ date, description, skills, title, lastChild = false, kind=0 }: WorkProps) => {
+export const Work = ({ date, description, skills, title, lastChild = false, kind=0, index=kind }: WorkProps) => {
   return <article data-story="experience" className={styles.work} data-last={lastChild?'true':undefined}>
     <div className={styles.rail} aria-hidden="true"><span className={styles.railTrack}/><span className={styles.railFill}/><span className={styles.node}><i/></span></div>
-    <div className={styles.period}><span className={styles.number} aria-hidden="true">{String(kind+1).padStart(2,'0')}</span><p>{date}</p><WorkGraphic kind={kind}/></div>
+    <div className={styles.period}><span className={styles.number} aria-hidden="true">{String(index+1).padStart(2,'0')}</span><p>{date}</p><WorkGraphic kind={kind}/></div>
     <div className={styles.content}>
       <svg className={styles.corner} viewBox="0 0 90 32" fill="none" aria-hidden="true"><path d="M0 30H24L41 13H63L74 2H90" pathLength="1"/><circle cx="41" cy="13" r="2"/><circle cx="74" cy="2" r="2"/></svg>
       <h3>{title}</h3><p>{description}</p>

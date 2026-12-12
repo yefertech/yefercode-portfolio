@@ -8,24 +8,34 @@ export const resumeData = {
         "Experiencia profesional",
         [
           [
-            "Contratista TIC | Alcaldía Municipal de Gachetá",
-            "2026",
-            "Apoyo a la gestión TIC y conectividad institucional, organización de información administrativa, seguimiento de correspondencia y desarrollo de soluciones orientadas a Gobierno Digital y automatización de procesos."
+            "Gestión administrativa y tecnológica | Alcaldía de Gachetá",
+            "19 ene. 2026 - actualidad",
+            "PSP-007-2026. Desarrollo de software interno, planificación de Active Directory, seguridad de red, mantenimiento y soporte. Apoyo precontractual y a supervisión TIC; transparencia web, políticas TIC, MIPG, inventario y sensibilización digital."
           ],
           [
-            "Ingeniero de soporte y gestión de infraestructura tecnológica | Alcaldía Municipal de Gachetá",
-            "Ene. - dic. 2024",
-            "Mantenimiento de equipos, gestión de redes, soporte técnico y seguridad de la información."
+            "Fortalecimiento de infraestructura tecnológica | Alcaldía de Gachetá",
+            "20 ene. - 31 dic. 2025",
+            "PSP-017-2025. Mantenimiento de hardware, software y redes Ethernet/Wi-Fi; soporte presencial y remoto, pruebas de seguridad, control de acceso, atención de malware, capacitación, inventario y supervisión TIC."
+          ],
+          [
+            "Fortalecimiento de infraestructura tecnológica | Alcaldía de Gachetá",
+            "1 ago. - 31 dic. 2024",
+            "PSP-132-2024. Mantenimiento preventivo y correctivo, actualizaciones, soporte, pruebas de seguridad, protección de recursos compartidos, inventario e informes técnicos; apoyo a supervisión de conectividad y equipos."
+          ],
+          [
+            "Fortalecimiento de infraestructura tecnológica | Alcaldía de Gachetá",
+            "26 ene. - 25 jul. 2024",
+            "PSP-034-2024. Apoyo a Vive Digital y conectividad comunitaria; mantenimiento de equipos y redes, asistencia técnica, pruebas de seguridad, seguimiento de malware, capacitación, inventario y apoyo a supervisión TIC."
           ],
           [
             "Desarrollador web freelance",
-            "2023 - 2025",
-            "Diseño y desarrollo de interfaces responsivas, aplicaciones web full-stack e integración de API REST, con enfoque en usabilidad y rendimiento."
+            "Feb. - oct. 2023",
+            "Desarrollo y despliegue de soluciones web personalizadas, interfaces responsivas e integración de API REST, con enfoque en rendimiento y usabilidad."
           ],
           [
-            "Auxiliar de soporte técnico y gestión documental | Alcaldía Municipal de Gachetá",
-            "Oct. - dic. 2022",
-            "Mantenimiento de equipos, atención de incidencias y apoyo a la organización documental."
+            "Apoyo a la gestión documental y mantenimiento de equipos | Alcaldía de Gachetá",
+            "28 oct. - 31 dic. 2022",
+            "PSA-192-2022. Apoyo al mantenimiento preventivo y correctivo de equipos y periféricos, seguimiento de virus, protección de recursos digitales en red y organización de archivos físicos y digitales."
           ]
         ]
       ],
@@ -120,7 +130,7 @@ export const resumeData = {
           [
             "Infraestructura y seguridad",
             "",
-            "Soporte TI, redes, control de acceso, seguridad de la información y análisis de riesgos."
+            "Soporte TI, Ethernet/Wi-Fi, planificación de Active Directory, control de accesos, atención de malware, pruebas de seguridad de red e inventario de activos."
           ],
           [
             "Herramientas e idiomas",
@@ -139,24 +149,34 @@ export const resumeData = {
         "Professional experience",
         [
           [
-            "IT contractor | Municipal government of Gachetá",
-            "2026",
-            "Support for IT management and institutional connectivity, administrative information organization, correspondence tracking and development of digital government and process automation solutions."
+            "Administrative and IT management | Gachetá municipal government",
+            "19 Jan 2026 - present",
+            "PSP-007-2026. Internal software development, Active Directory planning, network security, maintenance and support. IT procurement and supervision support, website transparency, IT policies, asset inventory and security awareness."
           ],
           [
-            "IT infrastructure and support engineer | Municipal government of Gachetá",
-            "Jan. - Dec. 2024",
-            "Equipment maintenance, network management, technical support and information security."
+            "IT infrastructure development | Gachetá municipal government",
+            "20 Jan - 31 Dec 2025",
+            "PSP-017-2025. Hardware, software and Ethernet/Wi-Fi maintenance; onsite and remote support, security testing, access control, malware response, training, inventory and IT supervision support."
+          ],
+          [
+            "IT infrastructure development | Gachetá municipal government",
+            "1 Aug - 31 Dec 2024",
+            "PSP-132-2024. Preventive and corrective maintenance, updates, support, security testing, shared-resource protection, inventory and technical reports; connectivity and equipment supervision support."
+          ],
+          [
+            "IT infrastructure development | Gachetá municipal government",
+            "26 Jan - 25 Jul 2024",
+            "PSP-034-2024. Vive Digital and community connectivity support; equipment and network maintenance, technical assistance, security testing, malware tracking, training, inventory and IT supervision support."
           ],
           [
             "Freelance web developer",
-            "2023 - 2025",
-            "Design and development of responsive interfaces, full-stack web applications and REST API integration, focusing on usability and performance."
+            "Feb - Oct 2023",
+            "Development and deployment of custom web solutions, responsive interfaces and REST API integration, focusing on performance and usability."
           ],
           [
-            "Technical support and records assistant | Municipal government of Gachetá",
-            "Oct. - Dec. 2022",
-            "Equipment maintenance, incident support and records organization."
+            "Records management and equipment maintenance support | Gachetá municipal government",
+            "28 Oct - 31 Dec 2022",
+            "PSA-192-2022. Support for preventive and corrective maintenance of computers and peripherals, virus incident tracking, network resource protection and physical and digital records organization."
           ]
         ]
       ],
@@ -251,7 +271,7 @@ export const resumeData = {
           [
             "Infrastructure and security",
             "",
-            "IT support, networking, access control, information security and risk analysis."
+            "IT support, Ethernet/Wi-Fi, Active Directory planning, access control, malware response, network security testing and asset inventory."
           ],
           [
             "Tools and languages",
