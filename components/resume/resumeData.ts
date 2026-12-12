@@ -10,7 +10,7 @@ export const resumeData = {
           [
             "Contratista TIC | Alcaldía Municipal de Gachetá",
             "2026",
-            "Apoyo a la gestión TIC, transformación digital y desarrollo de herramientas para la gestión institucional."
+            "Apoyo a la gestión TIC y conectividad institucional, organización de información administrativa, seguimiento de correspondencia y desarrollo de soluciones orientadas a Gobierno Digital y automatización de procesos."
           ],
           [
             "Ingeniero de soporte y gestión de infraestructura tecnológica | Alcaldía Municipal de Gachetá",
@@ -20,7 +20,7 @@ export const resumeData = {
           [
             "Desarrollador web freelance",
             "2023 - 2025",
-            "Diseño y desarrollo de soluciones web, interfaces responsivas e integración de servicios REST."
+            "Diseño y desarrollo de interfaces responsivas, aplicaciones web full-stack e integración de API REST, con enfoque en usabilidad y rendimiento."
           ],
           [
             "Auxiliar de soporte técnico y gestión documental | Alcaldía Municipal de Gachetá",
@@ -53,19 +53,49 @@ export const resumeData = {
         "Proyectos seleccionados",
         [
           [
-            "Gobernux · Ventanix · TerrUX",
+            "Gobernux",
             "",
-            "Gestión contractual, correspondencia institucional y planeación territorial."
+            "Gestión contractual y presupuestal, obligaciones, supervisión, informes de pago y documentos."
           ],
           [
-            "IRIS · Nexus · Inventux",
+            "Ventanix",
             "",
-            "Preparación ante incidentes, Gobierno Digital y gestión de activos."
+            "Prototipo de correspondencia y PQRSD: radicación, asignación, términos y seguimiento."
           ],
           [
-            "SedeUX · Don Cívico Digital · Umbral",
+            "TerrUX",
             "",
-            "Automatización documental, cultura de seguridad y aprendizaje interactivo."
+            "Planeación territorial, metas, proyectos BPIN, conciliación de fuentes y ejecución presupuestal."
+          ],
+          [
+            "Nexus",
+            "",
+            "Gobierno Digital, controles de seguridad, evidencias, diagnóstico y gestión TIC local."
+          ],
+          [
+            "IRIS",
+            "",
+            "Proyecto académico en desarrollo: escenarios de preparación ante incidentes y evidencia sintética."
+          ],
+          [
+            "Inventux",
+            "",
+            "Inventarios, custodia, préstamos, mantenimiento y auditoría física de activos."
+          ],
+          [
+            "SedeUX",
+            "",
+            "Extracción documental, OCR, clasificación asistida y preparación editorial para publicación manual."
+          ],
+          [
+            "Don Cívico Digital",
+            "",
+            "Recursos educativos interactivos, infografías y actividades de sensibilización."
+          ],
+          [
+            "Umbral",
+            "",
+            "Aprendizaje por cursos, práctica adaptativa, simulacros y seguimiento local del progreso."
           ]
         ]
       ],
@@ -73,19 +103,29 @@ export const resumeData = {
         "Competencias técnicas",
         [
           [
-            "Desarrollo y datos",
+            "Frontend y diseño de interfaces",
             "",
-            "TypeScript, JavaScript, React, Next.js, Node.js, REST, MongoDB, PostgreSQL, Supabase."
+            "React, Next.js, Vue.js, Astro, Vite, TypeScript, JavaScript, CSS Modules, SVG."
+          ],
+          [
+            "Backend y datos",
+            "",
+            "Node.js, Express, API REST, MongoDB/Mongoose, PostgreSQL/Prisma, Supabase."
+          ],
+          [
+            "Automatización y documentos",
+            "",
+            "Playwright, Puppeteer, Tesseract, ExcelJS, PDF, integración de servicios."
           ],
           [
             "Infraestructura y seguridad",
             "",
-            "Soporte TI, redes, seguridad de la información, análisis de riesgos y automatización."
+            "Soporte TI, redes, control de acceso, seguridad de la información y análisis de riesgos."
           ],
           [
             "Herramientas e idiomas",
             "",
-            "Git, GitHub, Docker, Playwright. Español nativo; inglés técnico de lectura y escritura."
+            "Git, GitHub, Docker, Netlify, Vercel. Español nativo; inglés técnico de lectura y escritura."
           ]
         ]
       ]
@@ -101,7 +141,7 @@ export const resumeData = {
           [
             "IT contractor | Municipal government of Gachetá",
             "2026",
-            "Support for IT management, digital transformation and institutional software tools."
+            "Support for IT management and institutional connectivity, administrative information organization, correspondence tracking and development of digital government and process automation solutions."
           ],
           [
             "IT infrastructure and support engineer | Municipal government of Gachetá",
@@ -111,7 +151,7 @@ export const resumeData = {
           [
             "Freelance web developer",
             "2023 - 2025",
-            "Web solutions, responsive interfaces and REST service integration."
+            "Design and development of responsive interfaces, full-stack web applications and REST API integration, focusing on usability and performance."
           ],
           [
             "Technical support and records assistant | Municipal government of Gachetá",
@@ -144,19 +184,49 @@ export const resumeData = {
         "Selected projects",
         [
           [
-            "Gobernux · Ventanix · TerrUX",
+            "Gobernux",
             "",
-            "Contract management, institutional correspondence and territorial planning."
+            "Contract and budget management, obligations, supervision, payment reports and documents."
           ],
           [
-            "IRIS · Nexus · Inventux",
+            "Ventanix",
             "",
-            "Incident preparedness, digital government and asset management."
+            "Correspondence and citizen request prototype: registration, assignment, deadlines and tracking."
           ],
           [
-            "SedeUX · Don Cívico Digital · Umbral",
+            "TerrUX",
             "",
-            "Document automation, security awareness and interactive learning."
+            "Territorial planning, targets, BPIN projects, source reconciliation and budget execution."
+          ],
+          [
+            "Nexus",
+            "",
+            "Digital government, security controls, evidence, assessment and local IT management."
+          ],
+          [
+            "IRIS",
+            "",
+            "Academic project in development: incident preparedness scenarios and synthetic evidence."
+          ],
+          [
+            "Inventux",
+            "",
+            "Inventory, custody, loans, maintenance and physical asset audits."
+          ],
+          [
+            "SedeUX",
+            "",
+            "Document extraction, OCR, assisted classification and editorial preparation for manual publishing."
+          ],
+          [
+            "Don Cívico Digital",
+            "",
+            "Interactive educational resources, infographics and awareness activities."
+          ],
+          [
+            "Umbral",
+            "",
+            "Course-based learning, adaptive practice, mock exams and local progress tracking."
           ]
         ]
       ],
@@ -164,19 +234,29 @@ export const resumeData = {
         "Technical skills",
         [
           [
-            "Development and data",
+            "Frontend and interface design",
             "",
-            "TypeScript, JavaScript, React, Next.js, Node.js, REST, MongoDB, PostgreSQL, Supabase."
+            "React, Next.js, Vue.js, Astro, Vite, TypeScript, JavaScript, CSS Modules, SVG."
+          ],
+          [
+            "Backend and data",
+            "",
+            "Node.js, Express, REST APIs, MongoDB/Mongoose, PostgreSQL/Prisma, Supabase."
+          ],
+          [
+            "Automation and documents",
+            "",
+            "Playwright, Puppeteer, Tesseract, ExcelJS, PDF, service integration."
           ],
           [
             "Infrastructure and security",
             "",
-            "IT support, networking, information security, risk analysis and automation."
+            "IT support, networking, access control, information security and risk analysis."
           ],
           [
             "Tools and languages",
             "",
-            "Git, GitHub, Docker, Playwright. Native Spanish; technical English reading and writing."
+            "Git, GitHub, Docker, Netlify, Vercel. Native Spanish; technical English reading and writing."
           ]
         ]
       ]
