@@ -7,6 +7,7 @@ import { YeferTechMark } from '@/components/branding/BrandMarks';
 import { Switch } from '@/components';
 import { PiMoonStarsFill } from "react-icons/pi";
 import styles from './Header.module.css';
+import {ResumeButton} from '@/components/resume/ResumeButton';
 
 export const Header = () => {
   const { t, language, setLanguage } = useLanguage();
@@ -37,6 +38,7 @@ export const Header = () => {
             <button type="button" lang="es" aria-label="Español" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>ES</button>
             <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
           </div>
+          <ResumeButton />
           <div className={styles['switch-mode']}>
             <Switch />
             <span className={styles['switch-mode__icon']}>
